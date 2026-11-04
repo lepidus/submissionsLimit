@@ -33,6 +33,16 @@ class SubmissionsLimitPlugin extends GenericPlugin
         return $success;
     }
 
+    public function getDisplayName()
+    {
+        return __('plugins.generic.submissionsLimit.displayName');
+    }
+
+    public function getDescription()
+    {
+        return __('plugins.generic.submissionsLimit.description');
+    }
+
     public function getActions($request, $actionArgs)
     {
         $actions = new Actions($this);

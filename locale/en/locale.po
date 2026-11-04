@@ -15,4 +15,4 @@ msgid "plugins.generic.submissionsLimit.displayName"
 msgstr "Submissions Limit"
 
 msgid "plugins.generic.submissionsLimit.description"
-msgstr "Allows for the setting of a maximum limit on the number of submissions authors can make within a given period of time"
+msgstr "Allows you to set a maximum limit on the number of submissions authors can make within a given time period"
