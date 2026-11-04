@@ -14,6 +14,8 @@ namespace APP\plugins\generic\submissionsLimit;
 use PKP\plugins\GenericPlugin;
 use APP\core\Application;
 use PKP\plugins\Hook;
+use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
+use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
 
 class SubmissionsLimitPlugin extends GenericPlugin
 {
@@ -29,5 +31,17 @@ class SubmissionsLimitPlugin extends GenericPlugin
         // }
 
         return $success;
+    }
+
+    public function getActions($request, $actionArgs)
+    {
+        $actions = new Actions($this);
+        return $actions->execute($request, $actionArgs, parent::getActions($request, $actionArgs));
+    }
+
+    public function manage($args, $request)
+    {
+        $manage = new Manage($this);
+        return $manage->execute($args, $request);
     }
 }
