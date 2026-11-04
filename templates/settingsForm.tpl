@@ -8,5 +8,14 @@
     <div id="submissionsLimitSettings">
         {csrf}
         {include file="controllers/notification/inPlaceNotification.tpl" notificationId="submissionsLimitSettingsFormNotification"}
+        {fbvFormArea}
+            {fbvFormSection label="plugins.generic.submissionsLimit.settings.numberOfSubmissions" required=true}
+                {fbvElement type="text" id="numberOfSubmissions" label="plugins.generic.submissionsLimit.settings.numberOfSubmissions.description" value=$numberOfSubmissions|escape size=$fbvStyles.size.SMALL}
+            {/fbvFormSection}
+            {fbvFormSection label="plugins.generic.submissionsLimit.settings.timeInterval" required=true}			
+                {fbvElement type="text" id="timeInterval" label="plugins.generic.submissionsLimit.settings.timeInterval.description" value=$timeInterval|escape size=$fbvStyles.size.SMALL}
+            {/fbvFormSection}
+        {/fbvFormArea}
+        {fbvFormButtons}
     </div>
 </form>
