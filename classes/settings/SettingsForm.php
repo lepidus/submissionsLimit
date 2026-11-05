@@ -34,8 +34,8 @@ class SettingsForm extends Form
                 $configName,
                 "required",
                 "plugins.generic.submissionsLimit.settings.invalidValue.$configName",
-                function ($timeLimit) {
-                    return is_numeric($timeLimit) && intval($timeLimit) > 0;
+                function ($value) {
+                    return filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false;
                 }
             ));
         }
