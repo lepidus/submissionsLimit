@@ -21,13 +21,13 @@ msgid "plugins.generic.submissionsLimit.settings.numberOfSubmissions"
 msgstr "Number of submissions"
 
 msgid "plugins.generic.submissionsLimit.settings.numberOfSubmissions.description"
-msgstr "Maximum number of submissions an author can make during the time interval."
+msgstr "Maximum number of submissions an author can make during the time interval"
 
 msgid "plugins.generic.submissionsLimit.settings.timeInterval"
 msgstr "Time interval (days)"
 
 msgid "plugins.generic.submissionsLimit.settings.timeInterval.description"
-msgstr "Number of days during which the submission limit applies."
+msgstr "Number of days during which the submission limit applies"
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.numberOfSubmissions"
 msgstr "Enter a whole number greater than zero for the number of submissions."
