@@ -12,7 +12,6 @@ use PKP\form\validation\FormValidatorPost;
 class SettingsForm extends Form
 {
     public const CONFIG_VARS = [
-        'numberOfSubmissions' => 'int',
         'timeInterval' => 'int'
     ];
 

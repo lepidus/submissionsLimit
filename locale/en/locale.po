@@ -15,13 +15,7 @@ msgid "plugins.generic.submissionsLimit.displayName"
 msgstr "Submissions Limit"
 
 msgid "plugins.generic.submissionsLimit.description"
-msgstr "Allows you to set a maximum limit on the number of submissions authors can make within a given time period"
-
-msgid "plugins.generic.submissionsLimit.settings.numberOfSubmissions"
-msgstr "Number of submissions"
-
-msgid "plugins.generic.submissionsLimit.settings.numberOfSubmissions.description"
-msgstr "Maximum number of submissions an author can make during the time interval"
+msgstr "Allows you to set a maximum limit on the submissions authors can make within a given time period"
 
 msgid "plugins.generic.submissionsLimit.settings.timeInterval"
 msgstr "Time interval (days)"
@@ -29,11 +23,8 @@ msgstr "Time interval (days)"
 msgid "plugins.generic.submissionsLimit.settings.timeInterval.description"
 msgstr "Number of days during which the submission limit applies"
 
-msgid "plugins.generic.submissionsLimit.settings.invalidValue.numberOfSubmissions"
-msgstr "Enter a whole number greater than zero for the number of submissions."
-
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Enter a whole number greater than zero for the time interval."
 
 msgid "plugins.generic.submissionsLimit.settings.summary"
-msgstr "Authors will be allowed to make {$numberOfSubmissions} submissions every {$timeInterval} days"
+msgstr "Authors will be allowed to make one submission every {$timeInterval} days"
