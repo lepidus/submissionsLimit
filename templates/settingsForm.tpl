@@ -1,27 +1,7 @@
 <script>
     $(function() {ldelim}
         let form = $('#submissionsLimitSettingsForm');
-        let summary = form.find('#submissionsLimitSummary');
-        let summaryTemplate = summary.attr('data-template');
-
         form.pkpHandler('$.pkp.controllers.form.AjaxFormHandler');
-
-        function updateSummary() {ldelim}
-            let timeInterval = form.find('input[id^="timeInterval-"]').val().trim();
-
-            if (!/^[1-9][0-9]*$/.test(timeInterval)) {ldelim}
-                summary.hide().empty();
-                return;
-            {rdelim}
-
-            summary.show();
-            summary.text(
-                summaryTemplate.split('__TIME_INTERVAL__').join(timeInterval)
-            );
-        {rdelim}
-
-        form.on('input change', 'input[id^="timeInterval-"]', updateSummary);
-        updateSummary();
     {rdelim});
 </script>
 
@@ -30,11 +10,12 @@
         {csrf}
         {include file="controllers/notification/inPlaceNotification.tpl" notificationId="submissionsLimitSettingsFormNotification"}
         {fbvFormArea}
-            {fbvFormSection label="plugins.generic.submissionsLimit.settings.timeInterval" required=true}
-                {fbvElement type="text" id="timeInterval" label="plugins.generic.submissionsLimit.settings.timeInterval.description" value=$timeInterval|escape size=$fbvStyles.size.MEDIUM}
+            {fbvFormSection label="plugins.generic.submissionsLimit.settings.timeIntervalSingle" required=true}
+                {fbvElement type="text" id="timeIntervalSingle" label="plugins.generic.submissionsLimit.settings.timeIntervalSingle.description" value=$timeIntervalSingle|escape size=$fbvStyles.size.MEDIUM}
             {/fbvFormSection}
-            {capture assign="summaryTemplate"}{translate key="plugins.generic.submissionsLimit.settings.summary" timeInterval="__TIME_INTERVAL__"}{/capture}
-            <span id="submissionsLimitSummary" data-template="{$summaryTemplate|escape}" aria-live="polite"></span>
+            {fbvFormSection label="plugins.generic.submissionsLimit.settings.timeIntervalCoauthor" required=true}
+                {fbvElement type="text" id="timeIntervalCoauthor" label="plugins.generic.submissionsLimit.settings.timeIntervalCoauthor.description" value=$timeIntervalCoauthor|escape size=$fbvStyles.size.MEDIUM}
+            {/fbvFormSection}
         {/fbvFormArea}
         {fbvFormButtons}
     </div>

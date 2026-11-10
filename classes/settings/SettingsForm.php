@@ -12,7 +12,8 @@ use PKP\form\validation\FormValidatorPost;
 class SettingsForm extends Form
 {
     public const CONFIG_VARS = [
-        'timeInterval' => 'int'
+        'timeIntervalSingle' => 'int',
+        'timeIntervalCoauthor' => 'int',
     ];
 
     public $contextId;
@@ -32,7 +33,7 @@ class SettingsForm extends Form
                 $this,
                 $configName,
                 "required",
-                "plugins.generic.submissionsLimit.settings.invalidValue.$configName",
+                "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval",
                 function ($value) {
                     return filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false;
                 }

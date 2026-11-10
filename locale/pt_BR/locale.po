@@ -17,14 +17,17 @@ msgstr "Limite de Submissões"
 msgid "plugins.generic.submissionsLimit.description"
 msgstr "Permite estabelecer um limite máximo de submissões que autores podem realizar dentro de um determinado período de tempo"
 
-msgid "plugins.generic.submissionsLimit.settings.timeInterval"
-msgstr "Intervalo de tempo (dias)"
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
+msgstr "Intervalo de tempo para Autoria Única (dias)"
 
-msgid "plugins.generic.submissionsLimit.settings.timeInterval.description"
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle.description"
+msgstr "Número de dias durante os quais o limite de submissões se aplica"
+
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor"
+msgstr "Intervalo de tempo para Coatoria (dias)"
+
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor.description"
 msgstr "Número de dias durante os quais o limite de submissões se aplica"
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Informe um número inteiro maior que zero para o intervalo de tempo."
-
-msgid "plugins.generic.submissionsLimit.settings.summary"
-msgstr "Os autores poderão realizar uma submissão a cada {$timeInterval} dias"
