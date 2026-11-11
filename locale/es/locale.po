@@ -17,17 +17,21 @@ msgstr "Límite de envíos"
 msgid "plugins.generic.submissionsLimit.description"
 msgstr "Permite establecer un límite máximo de envíos que los autores pueden realizar dentro de un determinado período de tiempo"
 
+msgid "plugins.generic.submissionsLimit.settings.description"
+msgstr "Establezca durante cuántos días se aplica el límite de envíos después de un envío del autor."
+" Use el intervalo de autoría única para envíos con un autor y el de coautoría para envíos con varios autores."
+
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
 msgstr "Intervalo de tiempo para Autoría Única (días)"
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle.description"
-msgstr "Número de días durante los cuales se aplica el límite de envíos"
+msgstr "Número de días que los autores deben esperar tras un envío en el que son el/la único/a autor/a"
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor"
 msgstr "Intervalo de tiempo para Coautoria (días)"
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor.description"
-msgstr "Número de días durante los cuales se aplica el límite de envíos"
+msgstr "Número de días que los autores deben esperar tras el envío de un artículo en el que figuran como coautores"
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Introduzca un número entero mayor que cero para el intervalo de tiempo"

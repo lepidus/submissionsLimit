@@ -17,17 +17,21 @@ msgstr "Submissions Limit"
 msgid "plugins.generic.submissionsLimit.description"
 msgstr "Allows you to set a maximum limit on the submissions authors can make within a given time period"
 
+msgid "plugins.generic.submissionsLimit.settings.description"
+msgstr "Set how many days the submission limit applies after an author's submission."
+" Use the single authorship interval for submissions with one author and the co-authorship interval for submissions with multiple authors."
+
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
 msgstr "Time interval for Single Authorship (days)"
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle.description"
-msgstr "Number of days during which the submission limit applies"
+msgstr "Number of days authors must wait after a submission in which they are the sole author"
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor"
 msgstr "Time interval for Co-authorship (days)"
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor.description"
-msgstr "Number of days during which the submission limit applies"
+msgstr "Number of days authors must wait after a submission in which they are one of the co-authors"
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Enter a whole number greater than zero for the time interval"
