@@ -18,8 +18,10 @@ msgid "plugins.generic.submissionsLimit.description"
 msgstr "Permite establecer un límite máximo de envíos que los autores pueden realizar dentro de un determinado período de tiempo"
 
 msgid "plugins.generic.submissionsLimit.settings.description"
-msgstr "Establezca durante cuántos días se aplica el límite de envíos después de un envío del autor."
-" Use el intervalo de autoría única para envíos con un autor y el de coautoría para envíos con varios autores."
+msgstr "El límite de envíos se aplica a los autores que realizaron un envío como autores únicos o que figuran como coautores de un envío, aunque no lo hayan realizado ellos mismos.<br><br>"
+" El límite se aplica a partir del día en que se finaliza el envío, según los valores establecidos en los campos siguientes para cada caso."
+" Durante este período, los autores pueden crear borradores de envíos, pero solo pueden finalizarlos una vez transcurrido el plazo.<br><br>"
+" Para identificar a un usuario como coautor de un envío, utilizamos su ORCID o dirección de correo electrónico."
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
 msgstr "Intervalo de tiempo para Autoría Única (días)"

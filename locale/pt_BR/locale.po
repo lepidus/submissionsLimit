@@ -18,6 +18,12 @@ msgid "plugins.generic.submissionsLimit.description"
 msgstr "Permite estabelecer um limite máximo de submissões que autores podem realizar dentro de um determinado período de tempo"
 
 msgid "plugins.generic.submissionsLimit.settings.description"
+msgstr "O limite de submissão se aplica aos autores que realizaram uma submissão como único(a) autor(a) ou que foram listados como coautor(a) de uma submissão, mesmo que não a tenham submetido.<br><br>"
+" O limite é aplicado a partir do dia em que a submissão é finalizada, respeitando os valores definidos nos campos abaixo para cada caso."
+" Durante esse prazo, os autores poderão criar rascunhos de submissões, mas só poderão finalizá-las após o término do limite de tempo.<br><br>"
+" Para identificar se um usuário é coautor em uma submissão, utilizamos o seu ORCID ou e-mail."
+
+
 msgstr "Defina por quantos dias o limite de submissões se aplica após uma submissão do autor."
 " Use o intervalo de autoria única para submissões com um autor e o intervalo de coautoria para submissões com vários autores."
 

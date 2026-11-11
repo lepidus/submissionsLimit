@@ -9,7 +9,7 @@
     <div id="submissionsLimitSettings">
         {csrf}
         {include file="controllers/notification/inPlaceNotification.tpl" notificationId="submissionsLimitSettingsFormNotification"}
-        <p>{translate key="plugins.generic.submissionsLimit.settings.description"}</p>
+        <p style="text-align: justify; margin-bottom: 1rem">{translate key="plugins.generic.submissionsLimit.settings.description"}</p>
         {fbvFormArea}
             {fbvFormSection label="plugins.generic.submissionsLimit.settings.timeIntervalSingle" required=true}
                 {fbvElement type="text" id="timeIntervalSingle" label="plugins.generic.submissionsLimit.settings.timeIntervalSingle.description" value=$timeIntervalSingle|escape size=$fbvStyles.size.MEDIUM}

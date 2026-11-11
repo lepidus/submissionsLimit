@@ -18,8 +18,10 @@ msgid "plugins.generic.submissionsLimit.description"
 msgstr "Allows you to set a maximum limit on the submissions authors can make within a given time period"
 
 msgid "plugins.generic.submissionsLimit.settings.description"
-msgstr "Set how many days the submission limit applies after an author's submission."
-" Use the single authorship interval for submissions with one author and the co-authorship interval for submissions with multiple authors."
+msgstr "The submission limit applies to authors who submitted a manuscript as its sole author or who were listed as co-authors, even if they did not submit it themselves.<br><br>"
+" The limit takes effect on the day the submission is finalized, according to the values set in the fields below for each case."
+" During this period, authors may create draft submissions, but they can only finalize them after the time limit has ended.<br><br>"
+" We use a user's ORCID or email address to identify them as a co-author of a submission."
 
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
 msgstr "Time interval for Single Authorship (days)"
