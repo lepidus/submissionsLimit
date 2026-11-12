@@ -2,7 +2,9 @@
 
 namespace APP\plugins\generic\submissionsLimit\tests;
 
-use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitChecker;
+use APP\plugins\generic\submissionsLimit\classes\{
+    SubmissionLimitChecker, SubmissionLimitDAO
+};
 use PHPUnit\Framework\TestCase;
 
 class SubmissionLimitCheckerTest extends TestCase
@@ -24,9 +26,15 @@ class SubmissionLimitCheckerTest extends TestCase
         $this->assertInstanceOf(SubmissionLimitChecker::class, $this->checker);
     }
 
-    // Método setSubmissionsLimitDao
-    // Permite definir um atributo que é o DAO utilizado para consultas nessa classe
-    // Aqui, usaremos para injetar um mockedDAO que retorna authorships de teste ao chamar o método getUserAuthorships
+    private function setMockedSubmissionsLimitDao(array $authorships): void
+    {
+        $mockedDao = $this->getMockBuilder(SubmissionLimitDAO::class)
+            ->addMethods(['getUserAuthorships'])
+            ->getMock();
+        $mockedDao->method('getUserAuthorships')->willReturn($authorships);
+
+        $this->checker->setSubmissionsLimitDao($mockedDao);
+    }
 
     // Método userHasSubmissionInLimit, recebe:
     // lista de Authorship's do usuário
