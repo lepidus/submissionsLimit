@@ -3,8 +3,9 @@
 namespace APP\plugins\generic\submissionsLimit\tests;
 
 use APP\plugins\generic\submissionsLimit\classes\{
-    SubmissionLimitChecker, SubmissionLimitDAO
+    Authorship, SubmissionLimitChecker, SubmissionLimitDAO
 };
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
 class SubmissionLimitCheckerTest extends TestCase
@@ -36,14 +37,120 @@ class SubmissionLimitCheckerTest extends TestCase
         $this->checker->setSubmissionsLimitDao($mockedDao);
     }
 
-    // Método userHasSubmissionInLimit, recebe:
-    // lista de Authorship's do usuário
-    // número de dias definido pro limite
-    // tipo do limite (Authorship::TYPE_SINGLE ou Authorship::TYPE_COAUTHOR)
-    // verifica se dentro dos authorships existe um que caiba no limite de tempo
-    // limite de tempo é do dia atual até numDias atrás
-    // retorna falso caso não haja submissão no limite
-    // retorna um Authorship, caso haja um dentro do limite (o primeiro encontrado)
+    private function createAuthorship(int $submissionId, int $daysFromToday, string $type): Authorship
+    {
+        $dateSubmitted = (new DateTimeImmutable('today'))
+            ->modify(sprintf('%+d days', $daysFromToday))
+            ->format('Y-m-d');
+
+        return new Authorship($submissionId, $dateSubmitted, $type);
+    }
+
+    private function assertSubmissionInLimitResult(
+        ?Authorship $expectedAuthorship,
+        array $authorships,
+        int $limitDays,
+        string $type
+    ): void {
+        $retrievedAuthorship = $this->checker->userHasSubmissionInLimit(
+            $authorships,
+            $limitDays,
+            $type
+        );
+
+        $this->assertEquals($expectedAuthorship ?? false, $retrievedAuthorship);
+    }
+
+    public function testUserHasSubmissionInLimitReturnsFirstMatchingAuthorship(): void
+    {
+        $expectedAuthorship = $this->createAuthorship(3, -15, Authorship::TYPE_SINGLE);
+        $singleAuthorships = [
+            $this->createAuthorship(1, -1, Authorship::TYPE_COAUTHOR),
+            $this->createAuthorship(2, -31, Authorship::TYPE_SINGLE),
+            $expectedAuthorship,
+            $this->createAuthorship(4, -1, Authorship::TYPE_SINGLE),
+        ];
+        $this->assertSubmissionInLimitResult(
+            $expectedAuthorship,
+            $singleAuthorships,
+            $this->singleAuthorshipLimitDays,
+            Authorship::TYPE_SINGLE
+        );
+
+        $expectedAuthorship = $this->createAuthorship(7, -45, Authorship::TYPE_COAUTHOR);
+        $coauthorships = [
+            $this->createAuthorship(5, -1, Authorship::TYPE_SINGLE),
+            $this->createAuthorship(6, -61, Authorship::TYPE_COAUTHOR),
+            $expectedAuthorship,
+            $this->createAuthorship(8, -1, Authorship::TYPE_COAUTHOR),
+        ];
+        $this->assertSubmissionInLimitResult(
+            $expectedAuthorship,
+            $coauthorships,
+            $this->coauthorshipLimitDays,
+            Authorship::TYPE_COAUTHOR
+        );
+    }
+
+    public function testUserHasSubmissionInLimitReturnsFalseWithoutMatchingAuthorship(): void
+    {
+        $single = $this->createAuthorship(1, -1, Authorship::TYPE_SINGLE);
+        $coauthor = $this->createAuthorship(2, -1, Authorship::TYPE_COAUTHOR);
+
+        $this->assertSubmissionInLimitResult(
+            null,
+            [],
+            $this->singleAuthorshipLimitDays,
+            Authorship::TYPE_SINGLE
+        );
+        $this->assertSubmissionInLimitResult(
+            null,
+            [$coauthor],
+            $this->singleAuthorshipLimitDays,
+            Authorship::TYPE_SINGLE
+        );
+        $this->assertSubmissionInLimitResult(
+            null,
+            [$single],
+            $this->coauthorshipLimitDays,
+            Authorship::TYPE_COAUTHOR
+        );
+    }
+
+    public function testUserHasSubmissionInLimitIncludesIntervalBoundaries(): void
+    {
+        $expectedAuthorship = $this->createAuthorship(1, 0, Authorship::TYPE_SINGLE);
+        $this->assertSubmissionInLimitResult(
+            $expectedAuthorship,
+            [$expectedAuthorship],
+            $this->singleAuthorshipLimitDays,
+            Authorship::TYPE_SINGLE
+        );
+
+        $expectedAuthorship = $this->createAuthorship(2, -30, Authorship::TYPE_SINGLE);
+        $this->assertSubmissionInLimitResult(
+            $expectedAuthorship,
+            [$expectedAuthorship],
+            $this->singleAuthorshipLimitDays,
+            Authorship::TYPE_SINGLE
+        );
+
+        $expectedAuthorship = $this->createAuthorship(3, 0, Authorship::TYPE_COAUTHOR);
+        $this->assertSubmissionInLimitResult(
+            $expectedAuthorship,
+            [$expectedAuthorship],
+            $this->coauthorshipLimitDays,
+            Authorship::TYPE_COAUTHOR
+        );
+
+        $expectedAuthorship = $this->createAuthorship(4, -60, Authorship::TYPE_COAUTHOR);
+        $this->assertSubmissionInLimitResult(
+            $expectedAuthorship,
+            [$expectedAuthorship],
+            $this->coauthorshipLimitDays,
+            Authorship::TYPE_COAUTHOR
+        );
+    }
 
     // Método userIsUnderLimit, recebe:
     // Objeto do usuário
