@@ -16,6 +16,7 @@ use APP\core\Application;
 use PKP\plugins\Hook;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
 use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
+use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitChecker;
 
 class SubmissionsLimitPlugin extends GenericPlugin
 {
@@ -27,8 +28,10 @@ class SubmissionsLimitPlugin extends GenericPlugin
             return true;
         }
 
-        // if ($success && $this->getEnabled($mainContextId)) {
-        // }
+        if ($success && $this->getEnabled($mainContextId)) {
+            Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
+            Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);
+        }
 
         return $success;
     }
@@ -53,5 +56,42 @@ class SubmissionsLimitPlugin extends GenericPlugin
     {
         $manage = new Manage($this);
         return $manage->execute($args, $request);
+    }
+
+    public function addTemplateToReviewStep(string $hookName, array $params): bool
+    {
+        $step = $params[0]['step'];
+        $templateMgr = $params[1];
+        $output = &$params[2];
+
+        if ($step === 'details') {
+            $output .= $templateMgr->fetch($this->getTemplateResource('review/details.tpl'));
+        }
+
+        return Hook::CONTINUE;
+    }
+
+    public function validateUserCanSubmit(string $hookName, array $params): bool
+    {
+        $errors = &$params[0];
+        $request = Application::get()->getRequest();
+        $context = $request->getContext();
+        $user = $request->getUser();
+
+        $limitSingle = $this->getSetting($context->getId(), 'timeIntervalSingle');
+        $limitCoauthor = $this->getSetting($context->getId(), 'timeIntervalCoauthor');
+
+        if (!$user || $limitSingle || !$limitCoauthor) {
+            return Hook::CONTINUE;
+        }
+
+        $checker = new SubmissionLimitChecker($limitSingle, $limitCoauthor);
+        $userIsUnderLimit = $checker->userIsUnderLimit($user);
+
+        if ($userIsUnderLimit !== false) {
+            $errors['submissionLimit'] = ['TODO: Message for when author is blocked'];
+        }
+
+        return Hook::CONTINUE;
     }
 }
