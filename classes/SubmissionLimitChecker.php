@@ -4,6 +4,7 @@ namespace APP\plugins\generic\submissionsLimit\classes;
 
 use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitDAO;
 use DateTimeImmutable;
+use PKP\user\User;
 
 class SubmissionLimitChecker
 {
@@ -40,5 +41,25 @@ class SubmissionLimitChecker
         }
 
         return false;
+    }
+
+    public function userIsUnderLimit(User $user): Authorship|false
+    {
+        $authorships = $this->dao->getUserAuthorships($user);
+
+        $singleAuthorship = $this->userHasSubmissionInLimit(
+            $authorships,
+            $this->singleAuthorshipLimitDays,
+            Authorship::TYPE_SINGLE
+        );
+        if ($singleAuthorship !== false) {
+            return $singleAuthorship;
+        }
+
+        return $this->userHasSubmissionInLimit(
+            $authorships,
+            $this->coauthorshipLimitDays,
+            Authorship::TYPE_COAUTHOR
+        );
     }
 }
