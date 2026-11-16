@@ -7,6 +7,7 @@ use APP\plugins\generic\submissionsLimit\classes\{
 };
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
+use PKP\user\User;
 
 class SubmissionLimitCheckerTest extends TestCase
 {
@@ -30,7 +31,7 @@ class SubmissionLimitCheckerTest extends TestCase
     private function setMockedSubmissionsLimitDao(array $authorships): void
     {
         $mockedDao = $this->getMockBuilder(SubmissionLimitDAO::class)
-            ->addMethods(['getUserAuthorships'])
+            ->onlyMethods(['getUserAuthorships'])
             ->getMock();
         $mockedDao->method('getUserAuthorships')->willReturn($authorships);
 
@@ -152,10 +153,37 @@ class SubmissionLimitCheckerTest extends TestCase
         );
     }
 
-    // Método userIsUnderLimit, recebe:
-    // Objeto do usuário
-    // Usa o método userHasSubmissionInLimit, primeiro pra verificar se há submissão dentro do intervalo de autoria única,
-    // em seguida para o intervalo de coautoria.
-    // retorna falso caso não haja submissão nos limites
-    // retorna um Authorship, conforme retornado pelo método userHasSubmissionInLimit
+    public function testUserIsUnderLimitChecksSingleAuthorshipFirst(): void
+    {
+        $coauthorship = $this->createAuthorship(1, -10, Authorship::TYPE_COAUTHOR);
+        $singleAuthorship = $this->createAuthorship(2, -10, Authorship::TYPE_SINGLE);
+        $this->setMockedSubmissionsLimitDao([$coauthorship, $singleAuthorship]);
+
+        $this->assertEquals($singleAuthorship, $this->checker->userIsUnderLimit(new User()));
+    }
+
+    public function testUserIsUnderLimitConsidersCoauthorshipWhenSingleIsOutsideLimit(): void
+    {
+        $singleAuthorship = $this->createAuthorship(1, -31, Authorship::TYPE_SINGLE);
+        $coauthorship = $this->createAuthorship(2, -45, Authorship::TYPE_COAUTHOR);
+        $this->setMockedSubmissionsLimitDao([$singleAuthorship, $coauthorship]);
+
+        $this->assertEquals($coauthorship, $this->checker->userIsUnderLimit(new User()));
+    }
+
+    public function testUserIsUnderLimitReturnsFalseWhenAuthorshipsAreOutsideLimits(): void
+    {
+        $singleAuthorship = $this->createAuthorship(1, -31, Authorship::TYPE_SINGLE);
+        $coauthorship = $this->createAuthorship(2, -61, Authorship::TYPE_COAUTHOR);
+        $this->setMockedSubmissionsLimitDao([$singleAuthorship, $coauthorship]);
+
+        $this->assertFalse($this->checker->userIsUnderLimit(new User()));
+    }
+
+    public function testUserIsUnderLimitReturnsFalseWithoutAuthorships(): void
+    {
+        $this->setMockedSubmissionsLimitDao([]);
+
+        $this->assertFalse($this->checker->userIsUnderLimit(new User()));
+    }
 }
