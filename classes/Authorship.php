@@ -3,6 +3,8 @@
 namespace APP\plugins\generic\submissionsLimit\classes;
 
 use PKP\core\DataObject;
+use PKP\context\Context;
+use APP\facades\Repo;
 
 class Authorship extends DataObject
 {
@@ -30,7 +32,7 @@ class Authorship extends DataObject
         return $publication->getLocalizedFullTitle() ?? '';
     }
 
-    public function getDateSubmittedInFormat($context): string
+    public function getDateSubmittedInFormat(Context $context): string
     {
         $dateFormatShort = $context->getLocalizedDateFormatShort();
         $dateSubmitted = strtotime($this->getData('dateSubmitted'));

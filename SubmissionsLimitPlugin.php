@@ -13,6 +13,7 @@ namespace APP\plugins\generic\submissionsLimit;
 
 use PKP\plugins\GenericPlugin;
 use APP\core\Application;
+use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use PKP\plugins\Hook;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
 use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
@@ -81,7 +82,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
         $limitSingle = $this->getSetting($context->getId(), 'timeIntervalSingle');
         $limitCoauthor = $this->getSetting($context->getId(), 'timeIntervalCoauthor');
 
-        if (!$user || $limitSingle || !$limitCoauthor) {
+        if (!$user || !$limitSingle || !$limitCoauthor) {
             return Hook::CONTINUE;
         }
 
@@ -90,12 +91,13 @@ class SubmissionsLimitPlugin extends GenericPlugin
 
         if ($limitAuthorship !== false) {
             $authorshipType = $limitAuthorship->getData('type');
-            $limitMessage = __(
-                "plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType",
-                ['submissionTitle' => $limitAuthorship->getSubmissionTitle()]
-            );
+            $limitMessage = __("plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType");
 
-            $errors['submissionLimit'] = [$limitMessage];
+            $errors['submissionLimit'] = [
+                'message' => $limitMessage,
+                'submissionTitle' => $limitAuthorship->getSubmissionTitle(),
+                'dateSubmitted' => $limitAuthorship->getDateSubmittedInFormat($context)
+            ];
         }
 
         return Hook::CONTINUE;
