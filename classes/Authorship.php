@@ -29,4 +29,12 @@ class Authorship extends DataObject
         $publication = $submission->getCurrentPublication();
         return $publication->getLocalizedFullTitle() ?? '';
     }
+
+    public function getDateSubmittedInFormat($context): string
+    {
+        $dateFormatShort = $context->getLocalizedDateFormatShort();
+        $dateSubmitted = strtotime($this->getData('dateSubmitted'));
+
+        return date($dateFormatShort, $dateSubmitted);
+    }
 }
