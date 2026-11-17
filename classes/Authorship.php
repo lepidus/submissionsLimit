@@ -17,4 +17,16 @@ class Authorship extends DataObject
             'type' => $type
         ]);
     }
+
+    public function getSubmissionTitle(): string
+    {
+        $submission = Repo::submission()->get($this->getData('submissionId'));
+
+        if (!$submission) {
+            return '';
+        }
+
+        $publication = $submission->getCurrentPublication();
+        return $publication->getLocalizedFullTitle() ?? '';
+    }
 }

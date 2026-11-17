@@ -86,10 +86,16 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         $checker = new SubmissionLimitChecker($limitSingle, $limitCoauthor);
-        $userIsUnderLimit = $checker->userIsUnderLimit($user);
+        $limitAuthorship = $checker->userIsUnderLimit($user);
 
-        if ($userIsUnderLimit !== false) {
-            $errors['submissionLimit'] = ['TODO: Message for when author is blocked'];
+        if ($limitAuthorship !== false) {
+            $authorshipType = $limitAuthorship->getData('type');
+            $limitMessage = __(
+                "plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType",
+                ['submissionTitle' => $limitAuthorship->getSubmissionTitle()]
+            );
+
+            $errors['submissionLimit'] = [$limitMessage];
         }
 
         return Hook::CONTINUE;
