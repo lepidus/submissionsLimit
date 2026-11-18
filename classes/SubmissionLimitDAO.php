@@ -20,6 +20,7 @@ class SubmissionLimitDAO extends DAO
         $rows = DB::table('authors AS a')
             ->join('submissions AS s', 's.current_publication_id', '=', 'a.publication_id')
             ->whereNotNull('s.date_submitted')
+            ->where('s.submission_progress', '=', '')
             ->where(function ($query) use ($email, $orcid) {
                 if ($email !== '') {
                     $query->where('a.email', $email);
