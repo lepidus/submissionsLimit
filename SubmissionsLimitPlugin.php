@@ -30,6 +30,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if ($success && $this->getEnabled($mainContextId)) {
+            Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
             Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);
         }
@@ -59,6 +60,46 @@ class SubmissionsLimitPlugin extends GenericPlugin
         return $manage->execute($args, $request);
     }
 
+    public function addToEditorsStep(string $hookName, array $params): bool
+    {
+        $request = Application::get()->getRequest();
+        $user = $request->getUser();
+        $context = $request->getContext();
+        $templateMgr = $params[0];
+
+        if ($request->getRequestedPage() !== 'submission' || $request->getRequestedOp() === 'saved') {
+            return Hook::CONTINUE;
+        }
+
+        $submission = $request
+            ->getRouter()
+            ->getHandler()
+            ->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
+        $limitAuthorship = $this->checkUserIsUnderLimit($user, $context);
+
+        if (!$submission || !$submission->getData('submissionProgress') || $limitAuthorship === false) {
+            return Hook::CONTINUE;
+        }
+
+        $steps = $templateMgr->getState('steps');
+        $steps = array_map(function ($step) {
+            if ($step['id'] === 'editors') {
+                $step['sections'][] = [
+                    'id' => 'submissionsLimit',
+                    'name' => __('plugins.generic.submissionsLimit.stepSection.name'),
+                    'description' => __('plugins.generic.submissionsLimit.stepSection.description'),
+                    'type' => SubmissionHandler::SECTION_TYPE_FORM,
+                    'form' => ['wip'],
+                ];
+            }
+            return $step;
+        }, $steps);
+
+        $templateMgr->setState(['steps' => $steps]);
+
+        return Hook::CONTINUE;
+    }
+
     public function addTemplateToReviewStep(string $hookName, array $params): bool
     {
         $step = $params[0]['step'];
@@ -79,32 +120,39 @@ class SubmissionsLimitPlugin extends GenericPlugin
         $context = $request->getContext();
         $user = $request->getUser();
 
+        $limitAuthorship = $this->checkUserIsUnderLimit($user, $context);
+        if ($limitAuthorship === false) {
+            return Hook::CONTINUE;
+        }
+
+        $authorshipType = $limitAuthorship->getData('type');
+        $dateSubmittedFormatted = $limitAuthorship->getDateSubmittedInFormat($context);
+
+        $limitMessage = __("plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType");
+        $submittedMessage = __("plugins.generic.submissionsLimit.reviewStep.submittedMessage", ['dateSubmitted' => $dateSubmittedFormatted]);
+        $requestMessage = __("plugins.generic.submissionsLimit.reviewStep.requestMessage");
+
+        $errors['submissionLimit'] = [
+            'limitMessage' => $limitMessage,
+            'submissionTitle' => $limitAuthorship->getSubmissionTitle(),
+            'submittedMessage' => $submittedMessage,
+            'requestMessage' => $requestMessage
+        ];
+
+        return Hook::CONTINUE;
+    }
+
+    private function checkUserIsUnderLimit($user, $context)
+    {
         $limitSingle = $this->getSetting($context->getId(), 'timeIntervalSingle');
         $limitCoauthor = $this->getSetting($context->getId(), 'timeIntervalCoauthor');
 
         if (!$user || !$limitSingle || !$limitCoauthor) {
-            return Hook::CONTINUE;
+            return false;
         }
 
         $checker = new SubmissionLimitChecker($limitSingle, $limitCoauthor);
-        $limitAuthorship = $checker->userIsUnderLimit($user);
 
-        if ($limitAuthorship !== false) {
-            $authorshipType = $limitAuthorship->getData('type');
-            $dateSubmittedFormatted = $limitAuthorship->getDateSubmittedInFormat($context);
-
-            $limitMessage = __("plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType");
-            $submittedMessage = __("plugins.generic.submissionsLimit.reviewStep.submittedMessage", ['dateSubmitted' => $dateSubmittedFormatted]);
-            $requestMessage = __("plugins.generic.submissionsLimit.reviewStep.requestMessage");
-
-            $errors['submissionLimit'] = [
-                'limitMessage' => $limitMessage,
-                'submissionTitle' => $limitAuthorship->getSubmissionTitle(),
-                'submittedMessage' => $submittedMessage,
-                'requestMessage' => $requestMessage
-            ];
-        }
-
-        return Hook::CONTINUE;
+        return $checker->userIsUnderLimit($user);
     }
 }
