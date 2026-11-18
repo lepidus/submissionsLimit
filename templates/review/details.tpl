@@ -8,9 +8,14 @@
         <div class="submissionWizard__reviewPanel__item">
             <notification type="warning">
                 <icon icon="exclamation-triangle" :inline="true"></icon>
-                {{ errors.submissionLimit.message }}
+                {{ errors.submissionLimit.limitMessage }}
             </notification>
-            {{ errors.submissionLimit.submissionTitle }}
+            <h4 class="submissionWizard__reviewPanel__item__header">
+                {{ errors.submissionLimit.submissionTitle }}
+            </h4>    
+            <div class="submissionWizard__reviewPanel__item__value">
+                {{ errors.submissionLimit.submittedMessage }}
+            </div>
         </div>
     </div>
 </div>

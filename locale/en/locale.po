@@ -37,3 +37,13 @@ msgstr "Number of days authors must wait after a submission in which they are on
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Enter a whole number greater than zero for the time interval"
+
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.single"
+msgstr "You will not be able to finish the submission, as you are listed as the author of the submission below."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.coauthor"
+msgstr "You will not be able to finish the submission, as you are listed as one of the authors of the submission below."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
+msgstr "Submitted on {$dateSubmitted}"

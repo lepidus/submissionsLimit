@@ -91,12 +91,15 @@ class SubmissionsLimitPlugin extends GenericPlugin
 
         if ($limitAuthorship !== false) {
             $authorshipType = $limitAuthorship->getData('type');
+            $dateSubmittedFormatted = $limitAuthorship->getDateSubmittedInFormat($context);
+
             $limitMessage = __("plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType");
+            $submittedMessage = __("plugins.generic.submissionsLimit.reviewStep.submittedMessage", ['dateSubmitted' => $dateSubmittedFormatted]);
 
             $errors['submissionLimit'] = [
-                'message' => $limitMessage,
+                'limitMessage' => $limitMessage,
                 'submissionTitle' => $limitAuthorship->getSubmissionTitle(),
-                'dateSubmitted' => $limitAuthorship->getDateSubmittedInFormat($context)
+                'submittedMessage' => $submittedMessage
             ];
         }
 

@@ -41,3 +41,13 @@ msgstr "Número de dias que os autores devem aguardar após uma submissão onde 
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Informe um número inteiro maior que zero para o intervalo de tempo."
+
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.single"
+msgstr "Você não poderá finalizar a submissão, visto que consta como autor(a) da submissão abaixo."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.coauthor"
+msgstr "Você não poderá finalizar a submissão, visto que consta como um dos autores da submissão abaixo."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
+msgstr "Submetida em {$dateSubmitted}"

@@ -37,3 +37,13 @@ msgstr "Número de días que los autores deben esperar tras el envío de un art�
 
 msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Introduzca un número entero mayor que cero para el intervalo de tiempo"
+
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.single"
+msgstr "No podrá finalizar el envío, dado que figura como autor/a del envío abajo."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.coauthor"
+msgstr "No podrá finalizar el envío, dado que figura como uno de los autores del envío abajo."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
+msgstr "Realizado en {$dateSubmitted}"
