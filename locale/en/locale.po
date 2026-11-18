@@ -47,3 +47,6 @@ msgstr "You will not be able to finish the submission, as you are listed as one 
 
 msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
 msgstr "Submitted on {$dateSubmitted}"
+
+msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
+msgstr "To request an exception for this submission, return to the form in step \"For Readers\"."

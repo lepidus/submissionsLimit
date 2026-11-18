@@ -47,3 +47,6 @@ msgstr "No podrá finalizar el envío, dado que figura como uno de los autores d
 
 msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
 msgstr "Realizado en {$dateSubmitted}"
+
+msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
+msgstr "Para solicitar una excepción para este envío, regrese al formulario en el paso \"Para los editores/as\"."

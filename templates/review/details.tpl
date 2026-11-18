@@ -10,11 +10,12 @@
                 <icon icon="exclamation-triangle" :inline="true"></icon>
                 {{ errors.submissionLimit.limitMessage }}
             </notification>
-            <h4 class="submissionWizard__reviewPanel__item__header">
+            <h4 class="submissionWizard__reviewPanel__item__header" style="text-align: justify;">
                 {{ errors.submissionLimit.submissionTitle }}
             </h4>    
             <div class="submissionWizard__reviewPanel__item__value">
-                {{ errors.submissionLimit.submittedMessage }}
+                {{ errors.submissionLimit.submittedMessage }}<br><br>
+                {{ errors.submissionLimit.requestMessage }}
             </div>
         </div>
     </div>

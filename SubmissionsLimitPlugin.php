@@ -95,11 +95,13 @@ class SubmissionsLimitPlugin extends GenericPlugin
 
             $limitMessage = __("plugins.generic.submissionsLimit.reviewStep.limitMessage.$authorshipType");
             $submittedMessage = __("plugins.generic.submissionsLimit.reviewStep.submittedMessage", ['dateSubmitted' => $dateSubmittedFormatted]);
+            $requestMessage = __("plugins.generic.submissionsLimit.reviewStep.requestMessage");
 
             $errors['submissionLimit'] = [
                 'limitMessage' => $limitMessage,
                 'submissionTitle' => $limitAuthorship->getSubmissionTitle(),
-                'submittedMessage' => $submittedMessage
+                'submittedMessage' => $submittedMessage,
+                'requestMessage' => $requestMessage
             ];
         }
 

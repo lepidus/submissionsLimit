@@ -51,3 +51,6 @@ msgstr "Você não poderá finalizar a submissão, visto que consta como um dos 
 
 msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
 msgstr "Submetida em {$dateSubmitted}"
+
+msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
+msgstr "Para solicitar uma exceção para esta submissão, retorne ao formulário no passo \"Para Leitores\"."
