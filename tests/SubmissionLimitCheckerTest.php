@@ -186,4 +186,26 @@ class SubmissionLimitCheckerTest extends TestCase
 
         $this->assertFalse($this->checker->userIsUnderLimit(new User()));
     }
+
+    public function testGetSubmissionRenewalDay(): void
+    {
+        $singleAuthorship = $this->createAuthorship(1, -15, Authorship::TYPE_SINGLE);
+        $coAuthorship = $this->createAuthorship(1, -30, Authorship::TYPE_COAUTHOR);
+
+        $expectedRenewalDaySingle = (new DateTimeImmutable('today'))
+            ->modify('+16 days')
+            ->format('Y-m-d');
+        $expectedRenewalDayCoauthor = (new DateTimeImmutable('today'))
+            ->modify('+31 days')
+            ->format('Y-m-d');
+
+        $this->assertEquals(
+            $expectedRenewalDaySingle,
+            $this->checker->getRenewalDay($singleAuthorship, $this->singleAuthorshipLimitDays, $this->coauthorshipLimitDays)
+        );
+        $this->assertEquals(
+            $expectedRenewalDayCoauthor,
+            $this->checker->getRenewalDay($coAuthorship, $this->singleAuthorshipLimitDays, $this->coauthorshipLimitDays)
+        );
+    }
 }

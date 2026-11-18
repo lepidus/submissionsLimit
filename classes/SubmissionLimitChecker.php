@@ -62,4 +62,18 @@ class SubmissionLimitChecker
             Authorship::TYPE_COAUTHOR
         );
     }
+
+    public function getRenewalDay(
+        Authorship $authorship,
+        int $singleAuthorshipLimitDays,
+        int $coauthorshipLimitDays
+    ): string {
+        $limitDays = $authorship->getData('type') === Authorship::TYPE_SINGLE
+            ? $singleAuthorshipLimitDays
+            : $coauthorshipLimitDays;
+
+        return (new DateTimeImmutable($authorship->getData('dateSubmitted')))
+            ->modify('+' . ($limitDays + 1) . ' days')
+            ->format('Y-m-d');
+    }
 }
