@@ -13,11 +13,13 @@ namespace APP\plugins\generic\submissionsLimit;
 
 use PKP\plugins\GenericPlugin;
 use APP\core\Application;
-use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use PKP\plugins\Hook;
+use APP\pages\submission\SubmissionHandler;
+use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
 use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitChecker;
+use APP\plugins\generic\submissionsLimit\classes\components\forms\ExceptionSubmissionRequestForm;
 
 class SubmissionsLimitPlugin extends GenericPlugin
 {
@@ -81,15 +83,21 @@ class SubmissionsLimitPlugin extends GenericPlugin
             return Hook::CONTINUE;
         }
 
+        $saveFormUrl = $request->getDispatcher()->url($request, Application::ROUTE_API, $context->getPath(), "submissionsLimit/exception/" . $submission->getId());
+        $exceptionSubmissionForm = new ExceptionSubmissionRequestForm(
+            $saveFormUrl,
+            $submission
+        );
+
         $steps = $templateMgr->getState('steps');
-        $steps = array_map(function ($step) {
+        $steps = array_map(function ($step) use ($exceptionSubmissionForm) {
             if ($step['id'] === 'editors') {
                 $step['sections'][] = [
                     'id' => 'submissionsLimit',
                     'name' => __('plugins.generic.submissionsLimit.stepSection.name'),
                     'description' => __('plugins.generic.submissionsLimit.stepSection.description'),
                     'type' => SubmissionHandler::SECTION_TYPE_FORM,
-                    'form' => ['wip'],
+                    'form' => $exceptionSubmissionForm->getConfig(),
                 ];
             }
             return $step;
