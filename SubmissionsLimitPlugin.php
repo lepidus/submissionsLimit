@@ -162,13 +162,13 @@ class SubmissionsLimitPlugin extends GenericPlugin
 
         $checker = new SubmissionLimitChecker($limitSingle, $limitCoauthor);
         $limitAuthorship = $checker->userIsUnderLimit($user);
-        $limitAuthorship = new Authorship(106, '2026-10-13', Authorship::TYPE_COAUTHOR);
 
         if ($limitAuthorship instanceof Authorship) {
             $timeInterval = $limitAuthorship->getData('type') === Authorship::TYPE_SINGLE
                 ? $limitSingle
                 : $limitCoauthor;
             $limitAuthorship->setData('timeInterval', $timeInterval);
+            $limitAuthorship->setData('renewalDay', $checker->getRenewalDay($limitAuthorship, $limitSingle, $limitCoauthor));
         }
 
         return $limitAuthorship;

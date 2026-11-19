@@ -2,9 +2,9 @@
 
 namespace APP\plugins\generic\submissionsLimit\classes\components\forms;
 
+use APP\core\Application;
 use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use APP\submission\Submission;
-use DateTimeImmutable;
 use PKP\components\forms\FieldHTML;
 use PKP\components\forms\FieldOptions;
 use PKP\components\forms\FieldTextarea;
@@ -21,9 +21,8 @@ class ExceptionSubmissionRequestForm extends FormComponent
 
         $authorshipType = $limitAuthorship->getData('type');
         $limitDays = $limitAuthorship->getData('timeInterval');
-        $renewalDate = (new DateTimeImmutable($limitAuthorship->getData('dateSubmitted')))
-            ->modify('+' . ($limitDays + 1) . ' days')
-            ->format('d/m/Y');
+        $context = Application::get()->getRequest()->getContext();
+        $renewalDate = $limitAuthorship->getRenewalDayInFormat($context);
 
         $this->addField(new FieldHTML('submissionLimitNotice', [
             'description' => __('plugins.generic.submissionsLimit.exception.notice.' . $authorshipType, [

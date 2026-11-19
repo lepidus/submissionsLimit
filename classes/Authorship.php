@@ -39,4 +39,12 @@ class Authorship extends DataObject
 
         return date($dateFormatShort, $dateSubmitted);
     }
+
+    public function getRenewalDayInFormat(Context $context): string
+    {
+        $dateFormatShort = $context->getLocalizedDateFormatShort();
+        $renewalDay = strtotime($this->getData('renewalDay'));
+
+        return date($dateFormatShort, $renewalDay);
+    }
 }

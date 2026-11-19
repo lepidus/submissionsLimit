@@ -67,7 +67,7 @@ msgstr "Você não poderá finalizar esta submissão, visto que consta como auto
 " Você poderá realizar novas submissões a partir do dia {$renewalDate}."
 
 msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
-msgstr "Você não poderá finalizar esta submissão, visto que consta como um(a) dos(as) autores(as) na submissão \"{$submissionTitle}\"."
+msgstr "Você não poderá finalizar esta submissão, visto que consta como um dos autores da submissão \"{$submissionTitle}\"."
 " O período para realizar novas submissões em coautoria é de {$limitDays} dias."
 " Você poderá realizar novas submissões a partir do dia {$renewalDate}."
 
