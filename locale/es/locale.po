@@ -39,6 +39,12 @@ msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Introduzca un número entero mayor que cero para el intervalo de tiempo"
 
 
+msgid "plugins.generic.submissionsLimit.stepSection.name"
+msgstr "Límite de envíos"
+
+msgid "plugins.generic.submissionsLimit.stepSection.description"
+msgstr "Consulta el panel lateral para obtener más información sobre el límite de envíos aplicado."
+
 msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.single"
 msgstr "No podrá finalizar el envío, dado que figura como autor/a del envío abajo."
 
@@ -52,13 +58,17 @@ msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
 msgstr "Para solicitar una excepción para este envío, regrese al formulario en el paso \"Para los editores/as\"."
 
 msgid "plugins.generic.submissionsLimit.exception.notice.single"
-msgstr "No puede finalizar este envío porque figura como autor/a único/a de \"{$submissionTitle}\". El plazo para realizar otro envío de autoría única es de {$limitDays} días. Podrá volver a enviar a partir del {$renewalDate}."
+msgstr "No puede finalizar este envío porque figura como autor/a único/a de \"{$submissionTitle}\"."
+" El plazo para realizar otro envío de autoría única es de {$limitDays} días."
+" Podrá volver a enviar a partir del {$renewalDate}."
 
 msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
-msgstr "No puede finalizar este envío porque figura como coautor/a de \"{$submissionTitle}\". El plazo para realizar otro envío en coautoría es de {$limitDays} días. Podrá volver a enviar a partir del {$renewalDate}."
+msgstr "No puede finalizar este envío porque figura como coautor/a de \"{$submissionTitle}\"."
+" El plazo para realizar otro envío en coautoría es de {$limitDays} días."
+" Podrá volver a enviar a partir del {$renewalDate}."
 
 msgid "plugins.generic.submissionsLimit.exception.request"
-msgstr "¿Desea solicitar una excepción al límite de envíos para este envío?"
+msgstr "¿Desea solicitar una excepción al límite para este envío?"
 
 msgid "plugins.generic.submissionsLimit.exception.justification"
 msgstr "Justificación de la solicitud"

@@ -43,6 +43,12 @@ msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
 msgstr "Informe um número inteiro maior que zero para o intervalo de tempo."
 
 
+msgid "plugins.generic.submissionsLimit.stepSection.name"
+msgstr "Limite de Submissões"
+
+msgid "plugins.generic.submissionsLimit.stepSection.description"
+msgstr "Verifique o painel ao lado para mais informações sobre o limite de submissões aplicado."
+
 msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.single"
 msgstr "Você não poderá finalizar a submissão, visto que consta como autor(a) da submissão abaixo."
 
@@ -56,13 +62,17 @@ msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
 msgstr "Para solicitar uma exceção para esta submissão, retorne ao formulário no passo \"Para Leitores\"."
 
 msgid "plugins.generic.submissionsLimit.exception.notice.single"
-msgstr "Você não poderá finalizar esta submissão, visto que consta como autor(a) na submissão \"{$submissionTitle}\". O período para realizar novas submissões de autoria única é de {$limitDays} dias. Você poderá realizar novas submissões a partir do dia {$renewalDate}."
+msgstr "Você não poderá finalizar esta submissão, visto que consta como autor(a) na submissão \"{$submissionTitle}\"."
+" O período para realizar novas submissões de autoria única é de {$limitDays} dias."
+" Você poderá realizar novas submissões a partir do dia {$renewalDate}."
 
 msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
-msgstr "Você não poderá finalizar esta submissão, visto que consta como um(a) dos(as) autores(as) na submissão \"{$submissionTitle}\". O período para realizar novas submissões em coautoria é de {$limitDays} dias. Você poderá realizar novas submissões a partir do dia {$renewalDate}."
+msgstr "Você não poderá finalizar esta submissão, visto que consta como um(a) dos(as) autores(as) na submissão \"{$submissionTitle}\"."
+" O período para realizar novas submissões em coautoria é de {$limitDays} dias."
+" Você poderá realizar novas submissões a partir do dia {$renewalDate}."
 
 msgid "plugins.generic.submissionsLimit.exception.request"
-msgstr "Deseja solicitar uma exceção ao limite de submissões para esta submissão?"
+msgstr "Deseja solicitar uma exceção ao limite para esta submissão?"
 
 msgid "plugins.generic.submissionsLimit.exception.justification"
 msgstr "Justificativa para a solicitação"
