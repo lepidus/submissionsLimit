@@ -50,3 +50,15 @@ msgstr "Realizado en {$dateSubmitted}"
 
 msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
 msgstr "Para solicitar una excepción para este envío, regrese al formulario en el paso \"Para los editores/as\"."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.single"
+msgstr "No puede finalizar este envío porque figura como autor/a único/a de \"{$submissionTitle}\". El plazo para realizar otro envío de autoría única es de {$limitDays} días. Podrá volver a enviar a partir del {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
+msgstr "No puede finalizar este envío porque figura como coautor/a de \"{$submissionTitle}\". El plazo para realizar otro envío en coautoría es de {$limitDays} días. Podrá volver a enviar a partir del {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.request"
+msgstr "¿Desea solicitar una excepción al límite de envíos para este envío?"
+
+msgid "plugins.generic.submissionsLimit.exception.justification"
+msgstr "Justificación de la solicitud"

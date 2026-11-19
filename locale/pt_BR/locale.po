@@ -54,3 +54,15 @@ msgstr "Submetida em {$dateSubmitted}"
 
 msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
 msgstr "Para solicitar uma exceção para esta submissão, retorne ao formulário no passo \"Para Leitores\"."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.single"
+msgstr "Você não poderá finalizar esta submissão, visto que consta como autor(a) na submissão \"{$submissionTitle}\". O período para realizar novas submissões de autoria única é de {$limitDays} dias. Você poderá realizar novas submissões a partir do dia {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
+msgstr "Você não poderá finalizar esta submissão, visto que consta como um(a) dos(as) autores(as) na submissão \"{$submissionTitle}\". O período para realizar novas submissões em coautoria é de {$limitDays} dias. Você poderá realizar novas submissões a partir do dia {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.request"
+msgstr "Deseja solicitar uma exceção ao limite de submissões para esta submissão?"
+
+msgid "plugins.generic.submissionsLimit.exception.justification"
+msgstr "Justificativa para a solicitação"

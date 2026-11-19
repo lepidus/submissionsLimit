@@ -50,3 +50,15 @@ msgstr "Submitted on {$dateSubmitted}"
 
 msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
 msgstr "To request an exception for this submission, return to the form in step \"For Readers\"."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.single"
+msgstr "You cannot finish this submission because you are listed as the sole author of \"{$submissionTitle}\". The waiting period for another sole-author submission is {$limitDays} days. You may submit again starting on {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
+msgstr "You cannot finish this submission because you are listed as a co-author of \"{$submissionTitle}\". The waiting period for another co-authored submission is {$limitDays} days. You may submit again starting on {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.request"
+msgstr "Would you like to request an exception to the submission limit for this submission?"
+
+msgid "plugins.generic.submissionsLimit.exception.justification"
+msgstr "Reason for the request"

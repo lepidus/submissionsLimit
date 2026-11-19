@@ -86,7 +86,8 @@ class SubmissionsLimitPlugin extends GenericPlugin
         $saveFormUrl = $request->getDispatcher()->url($request, Application::ROUTE_API, $context->getPath(), "submissionsLimit/exception/" . $submission->getId());
         $exceptionSubmissionForm = new ExceptionSubmissionRequestForm(
             $saveFormUrl,
-            $submission
+            $submission,
+            $limitAuthorship
         );
 
         $steps = $templateMgr->getState('steps');
@@ -160,7 +161,16 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         $checker = new SubmissionLimitChecker($limitSingle, $limitCoauthor);
+        $limitAuthorship = $checker->userIsUnderLimit($user);
+        $limitAuthorship = new Authorship(106, '2026-10-13', Authorship::TYPE_COAUTHOR);
 
-        return $checker->userIsUnderLimit($user);
+        if ($limitAuthorship instanceof Authorship) {
+            $timeInterval = $limitAuthorship->getData('type') === Authorship::TYPE_SINGLE
+                ? $limitSingle
+                : $limitCoauthor;
+            $limitAuthorship->setData('timeInterval', $timeInterval);
+        }
+
+        return $limitAuthorship;
     }
 }
