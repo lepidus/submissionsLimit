@@ -40,14 +40,14 @@ class ExceptionSubmissionRequestForm extends FormComponent
                 ['value' => '1', 'label' => __('common.yes')],
                 ['value' => '0', 'label' => __('common.no')],
             ],
-            'value' => $submission->getData('exceptionRequested') ?? '0',
+            'value' => '0',
         ]));
 
         $this->addField(new FieldTextarea('exceptionJustification', [
             'label' => __('plugins.generic.submissionsLimit.exception.justification'),
             'isRequired' => true,
             'showWhen' => ['exceptionRequested', '1'],
-            'value' => $submission->getData('exceptionJustification') ?? '',
+            'value' => '',
         ]));
     }
 }
