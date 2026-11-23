@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE emails SYSTEM "../../../lib/pkp/dtd/emailTemplates.dtd">
+<emails>
+    <email
+        key="SUBMISSION_LIMIT_EXCEPTION_REQUEST"
+        name="emails.submissionLimitExceptionRequest.name"
+        subject="emails.submissionLimitExceptionRequest.subject"
+        body="emails.submissionLimitExceptionRequest.body"
+    />
+</emails>

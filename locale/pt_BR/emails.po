@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Submissions Limit Plugin\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+
+msgid "emails.submissionLimitExceptionRequest.name"
+msgstr "Solicitação de exceção ao limite de submissões"
+
+msgid "emails.submissionLimitExceptionRequest.description"
+msgstr "Notifica os administradores do contexto de que um autor solicitou uma exceção ao limite de submissões."
+
+msgid "emails.submissionLimitExceptionRequest.subject"
+msgstr "Solicitação de exceção ao limite de submissões"
+
+msgid "emails.submissionLimitExceptionRequest.body"
+msgstr ""
+"<p>O usuário {$authorName} solicitou uma exceção ao limite para a submissão \"{$submissionTitle}\".</p>"
+"<p>Justificativa:</p>"
+"<p>{$justification}</p>"
+"<p><a href=\"{$grantUrl}\">Conceder exceção para esta submissão</a></p>"
+"<p>Para conceder a exceção, acesse o link com uma sessão de administrador deste contexto.</p>"
+
+msgid "emails.submissionLimitExceptionRequest.authorName"
+msgstr "Nome do autor que solicita a exceção"
+
+msgid "emails.submissionLimitExceptionRequest.justification"
+msgstr "Justificativa informada pelo autor"
+
+msgid "emails.submissionLimitExceptionRequest.grantUrl"
+msgstr "Link para conceder a exceção para esta submissão"

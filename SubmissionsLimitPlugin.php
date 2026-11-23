@@ -13,12 +13,16 @@ namespace APP\plugins\generic\submissionsLimit;
 
 use PKP\plugins\GenericPlugin;
 use APP\core\Application;
+use APP\facades\Repo;
 use PKP\plugins\Hook;
 use APP\pages\submission\SubmissionHandler;
 use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
 use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitChecker;
+use APP\plugins\generic\submissionsLimit\classes\SubmissionException;
+use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
+use APP\core\Services;
 use APP\plugins\generic\submissionsLimit\api\v1\submissionsLimit\SubmissionsLimitHandler;
 use APP\plugins\generic\submissionsLimit\classes\components\forms\ExceptionSubmissionRequestForm;
 
@@ -33,6 +37,10 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if ($success && $this->getEnabled($mainContextId)) {
+            Hook::add('Mailer::Mailables', [$this, 'addMailables']);
+            Hook::add('Schema::get::user', [$this, 'addUserExceptionSchema']);
+            // The authenticated user may have been loaded before the plugin was registered.
+            Services::get('schema')->get('user', true);
             Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
             Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);
@@ -41,6 +49,37 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         return $success;
+    }
+
+    public function getInstallEmailTemplatesFile()
+    {
+        return $this->getPluginPath() . '/emailTemplates.xml';
+    }
+
+    public function addMailables(string $hookName, array $params): bool
+    {
+        $params[0]->push(SubmissionExceptionRequest::class);
+        return Hook::CONTINUE;
+    }
+
+    public function addUserExceptionSchema(string $hookName, array $params): bool
+    {
+        $schema = $params[0];
+        foreach ([
+            SubmissionException::REQUESTED_SUBMISSION => 'integer',
+            SubmissionException::GRANTED_SUBMISSION => 'integer',
+            SubmissionException::TOKEN_HASH => 'string',
+        ] as $field => $type) {
+            $schema->properties->{$field} = (object) [
+                'type' => $type,
+                'validation' => ['nullable'],
+                'writeDisabledInApi' => true,
+                'writeOnly' => true,
+                'apiSummary' => false,
+            ];
+        }
+
+        return Hook::CONTINUE;
     }
 
     public function getDisplayName()
@@ -80,6 +119,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
             ->getRouter()
             ->getHandler()
             ->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
+        $user = $user ? Repo::user()->get($user->getId()) : null;
         $limitAuthorship = $this->checkUserIsUnderLimit($user, $context);
 
         if (!$submission || !$submission->getData('submissionProgress') || $limitAuthorship === false) {
@@ -90,7 +130,8 @@ class SubmissionsLimitPlugin extends GenericPlugin
         $exceptionSubmissionForm = new ExceptionSubmissionRequestForm(
             $saveFormUrl,
             $submission,
-            $limitAuthorship
+            $limitAuthorship,
+            $user
         );
 
         $steps = $templateMgr->getState('steps');
@@ -131,6 +172,12 @@ class SubmissionsLimitPlugin extends GenericPlugin
         $request = Application::get()->getRequest();
         $context = $request->getContext();
         $user = $request->getUser();
+        $user = $user ? Repo::user()->get($user->getId()) : null;
+        $submission = $params[1];
+
+        if ($user && SubmissionException::isGranted($user, $submission)) {
+            return Hook::CONTINUE;
+        }
 
         $limitAuthorship = $this->checkUserIsUnderLimit($user, $context);
         if ($limitAuthorship === false) {

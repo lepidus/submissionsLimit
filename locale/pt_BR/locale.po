@@ -24,9 +24,6 @@ msgstr "O limite de submissão se aplica aos autores que realizaram uma submiss�
 " Para identificar se um usuário é coautor em uma submissão, utilizamos o seu ORCID ou e-mail."
 
 
-msgstr "Defina por quantos dias o limite de submissões se aplica após uma submissão do autor."
-" Use o intervalo de autoria única para submissões com um autor e o intervalo de coautoria para submissões com vários autores."
-
 msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
 msgstr "Intervalo de tempo para Autoria Única (dias)"
 
@@ -76,3 +73,33 @@ msgstr "Deseja solicitar uma exceção ao limite para esta submissão?"
 
 msgid "plugins.generic.submissionsLimit.exception.justification"
 msgstr "Justificativa para a solicitação"
+
+msgid "plugins.generic.submissionsLimit.exception.pending"
+msgstr "A solicitação de exceção para esta submissão foi enviada aos administradores e aguarda aprovação."
+
+msgid "plugins.generic.submissionsLimit.exception.granted"
+msgstr "A exceção foi concedida. O autor já pode finalizar esta submissão."
+
+msgid "plugins.generic.submissionsLimit.exception.alreadyGranted"
+msgstr "A exceção para esta submissão já foi concedida ao usuário por um administrador."
+
+msgid "plugins.generic.submissionsLimit.exception.activeRequest"
+msgstr "Você já possui uma solicitação de exceção pendente ou concedida. Finalize a submissão correspondente antes de solicitar outra exceção."
+
+msgid "plugins.generic.submissionsLimit.exception.justificationRequired"
+msgstr "Informe uma justificativa para solicitar a exceção."
+
+msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
+msgstr "Só é possível solicitar uma exceção para uma submissão ainda não finalizada."
+
+msgid "plugins.generic.submissionsLimit.exception.invalidRequest"
+msgstr "Informe se deseja solicitar uma exceção."
+
+msgid "plugins.generic.submissionsLimit.exception.noManagers"
+msgstr "Não há administradores neste contexto para receber a solicitação de exceção."
+
+msgid "plugins.generic.submissionsLimit.exception.invalidLink"
+msgstr "Este link de concessão de exceção é inválido ou a solicitação não está mais disponível."
+
+msgid "plugins.generic.submissionsLimit.exception.sendFailed"
+msgstr "Não foi possível enviar a solicitação de exceção. Tente novamente."
