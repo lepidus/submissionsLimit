@@ -22,7 +22,6 @@ class SubmissionException
 
         $submission = Repo::submission()->get((int) $submissionId);
 
-        // Completed or deleted drafts no longer prevent a new request.
         return $submission && $submission->getData('submissionProgress') ? $submission : null;
     }
 

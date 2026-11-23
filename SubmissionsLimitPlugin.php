@@ -37,10 +37,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if ($success && $this->getEnabled($mainContextId)) {
-            Hook::add('Mailer::Mailables', [$this, 'addMailables']);
             Hook::add('Schema::get::user', [$this, 'addUserExceptionSchema']);
-            // The authenticated user may have been loaded before the plugin was registered.
-            Services::get('schema')->get('user', true);
             Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
             Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);
@@ -56,21 +53,17 @@ class SubmissionsLimitPlugin extends GenericPlugin
         return $this->getPluginPath() . '/emailTemplates.xml';
     }
 
-    public function addMailables(string $hookName, array $params): bool
-    {
-        $params[0]->push(SubmissionExceptionRequest::class);
-        return Hook::CONTINUE;
-    }
-
     public function addUserExceptionSchema(string $hookName, array $params): bool
     {
         $schema = $params[0];
-        foreach ([
+        $fields = [
             SubmissionException::REQUESTED_SUBMISSION => 'integer',
             SubmissionException::GRANTED_SUBMISSION => 'integer',
             SubmissionException::TOKEN_HASH => 'string',
-        ] as $field => $type) {
-            $schema->properties->{$field} = (object) [
+        ];
+
+        foreach ($fields as $name => $type) {
+            $schema->properties->{$name} = (object) [
                 'type' => $type,
                 'validation' => ['nullable'],
                 'writeDisabledInApi' => true,

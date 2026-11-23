@@ -88,7 +88,6 @@ class SubmissionsLimitHandler extends APIHandler
 
         try {
             return DB::transaction(function () use ($request, $context, $user, $submission, $justification, $response) {
-                // Serialize requests and approvals for this author, including concurrent requests for different drafts.
                 DB::table('users')->where('user_id', $user->getId())->lockForUpdate()->first();
                 $author = Repo::user()->get($user->getId());
                 if (!$author) {
