@@ -91,12 +91,6 @@ msgstr "Introduzca una justificación para solicitar la excepción."
 msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "Solo se puede solicitar una excepción para un envío que aún no se ha finalizado."
 
-msgid "plugins.generic.submissionsLimit.exception.invalidRequest"
-msgstr "Indique si desea solicitar una excepción."
-
-msgid "plugins.generic.submissionsLimit.exception.noManagers"
-msgstr "No hay administradores en este contexto para recibir la solicitud de excepción."
-
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
 msgstr "Este enlace para conceder una excepción no es válido o la solicitud ya no está disponible."
 

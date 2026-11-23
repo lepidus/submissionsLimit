@@ -2,12 +2,68 @@
 
 namespace APP\plugins\generic\submissionsLimit\classes;
 
+use APP\facades\Repo;
+use APP\submission\Submission;
+use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
 use PKP\db\DAO;
+use PKP\emailTemplate\EmailTemplate;
+use PKP\security\Role;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\LazyCollection;
 use PKP\user\User;
 
 class SubmissionLimitDAO extends DAO
 {
+    public function withLockedUser(int $userId, callable $callback)
+    {
+        return DB::transaction(function () use ($userId, $callback) {
+            DB::table('users')->where('user_id', $userId)->lockForUpdate()->first();
+            return $callback(Repo::user()->get($userId));
+        });
+    }
+
+    public function getActiveExceptionSubmission(User $user): ?Submission
+    {
+        $submissionId = $user->getData(SubmissionException::REQUESTED_SUBMISSION)
+            ?: $user->getData(SubmissionException::GRANTED_SUBMISSION);
+        if (!$submissionId) {
+            return null;
+        }
+
+        $submission = Repo::submission()->get($submissionId);
+        return $submission && $submission->getData('submissionProgress') ? $submission : null;
+    }
+
+    public function saveExceptionRequest(User $user, int $submissionId, string $tokenHash): void
+    {
+        Repo::user()->edit($user, [
+            SubmissionException::REQUESTED_SUBMISSION => $submissionId,
+            SubmissionException::GRANTED_SUBMISSION => null,
+            SubmissionException::TOKEN_HASH => $tokenHash,
+        ]);
+    }
+
+    public function grantException(User $user, int $submissionId): void
+    {
+        Repo::user()->edit($user, [
+            SubmissionException::REQUESTED_SUBMISSION => null,
+            SubmissionException::GRANTED_SUBMISSION => $submissionId,
+        ]);
+    }
+
+    public function getContextManagers(int $contextId): LazyCollection
+    {
+        return Repo::user()->getCollector()
+            ->filterByContextIds([$contextId])
+            ->filterByRoleIds([Role::ROLE_ID_MANAGER])
+            ->getMany();
+    }
+
+    public function getExceptionEmailTemplate(int $contextId): ?EmailTemplate
+    {
+        return Repo::emailTemplate()->getByKey($contextId, SubmissionExceptionRequest::getEmailTemplateKey());
+    }
+
     public function getUserAuthorships(User $user): array
     {
         $email = trim((string) $user->getEmail());

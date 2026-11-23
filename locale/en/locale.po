@@ -91,12 +91,6 @@ msgstr "Enter a justification to request an exception."
 msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "An exception can only be requested for a submission that has not been finalized."
 
-msgid "plugins.generic.submissionsLimit.exception.invalidRequest"
-msgstr "Indicate whether you want to request an exception."
-
-msgid "plugins.generic.submissionsLimit.exception.noManagers"
-msgstr "There are no managers in this context to receive the exception request."
-
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
 msgstr "This exception approval link is invalid or the request is no longer available."
 

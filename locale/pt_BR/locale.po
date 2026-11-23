@@ -92,12 +92,6 @@ msgstr "Informe uma justificativa para solicitar a exceção."
 msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "Só é possível solicitar uma exceção para uma submissão ainda não finalizada."
 
-msgid "plugins.generic.submissionsLimit.exception.invalidRequest"
-msgstr "Informe se deseja solicitar uma exceção."
-
-msgid "plugins.generic.submissionsLimit.exception.noManagers"
-msgstr "Não há administradores neste contexto para receber a solicitação de exceção."
-
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
 msgstr "Este link de concessão de exceção é inválido ou a solicitação não está mais disponível."
 

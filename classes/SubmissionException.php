@@ -2,7 +2,6 @@
 
 namespace APP\plugins\generic\submissionsLimit\classes;
 
-use APP\facades\Repo;
 use APP\submission\Submission;
 use PKP\user\User;
 
@@ -14,15 +13,7 @@ class SubmissionException
 
     public static function getActiveSubmission(User $user): ?Submission
     {
-        $submissionId = $user->getData(self::REQUESTED_SUBMISSION)
-            ?: $user->getData(self::GRANTED_SUBMISSION);
-        if (!$submissionId) {
-            return null;
-        }
-
-        $submission = Repo::submission()->get((int) $submissionId);
-
-        return $submission && $submission->getData('submissionProgress') ? $submission : null;
+        return (new SubmissionLimitDAO())->getActiveExceptionSubmission($user);
     }
 
     public static function isGranted(User $user, Submission $submission): bool
