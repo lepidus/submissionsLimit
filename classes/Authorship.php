@@ -34,17 +34,19 @@ class Authorship extends DataObject
 
     public function getDateSubmittedInFormat(Context $context): string
     {
-        $dateFormatShort = $context->getLocalizedDateFormatShort();
-        $dateSubmitted = strtotime($this->getData('dateSubmitted'));
-
-        return date($dateFormatShort, $dateSubmitted);
+        return $this->getDateInFormat($context, 'dateSubmitted');
     }
 
     public function getRenewalDayInFormat(Context $context): string
     {
-        $dateFormatShort = $context->getLocalizedDateFormatShort();
-        $renewalDay = strtotime($this->getData('renewalDay'));
+        return $this->getDateInFormat($context, 'renewalDay');
+    }
 
-        return date($dateFormatShort, $renewalDay);
+    private function getDateInFormat(Context $context, string $dateField): string
+    {
+        $dateFormatShort = $context->getLocalizedDateFormatShort();
+        $date = strtotime($this->getData($dateField));
+
+        return date($dateFormatShort, $date);
     }
 }
