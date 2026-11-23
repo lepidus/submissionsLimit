@@ -19,6 +19,7 @@ use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
 use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitChecker;
+use APP\plugins\generic\submissionsLimit\api\v1\submissionsLimit\SubmissionsLimitHandler;
 use APP\plugins\generic\submissionsLimit\classes\components\forms\ExceptionSubmissionRequestForm;
 
 class SubmissionsLimitPlugin extends GenericPlugin
@@ -35,6 +36,8 @@ class SubmissionsLimitPlugin extends GenericPlugin
             Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
             Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);
+
+            Hook::add('Dispatcher::dispatch', [$this, 'setupAPIHandler']);
         }
 
         return $success;
@@ -172,5 +175,27 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         return $limitAuthorship;
+    }
+
+    public function setupAPIHandler(string $hookname, array $params): void
+    {
+        $request = $params[0];
+        $router = $request->getRouter();
+
+        if (!($router instanceof \PKP\core\APIRouter)) {
+            return;
+        }
+
+        if (str_contains($request->getRequestPath(), 'api/v1/submissionsLimit')) {
+            $handler = new SubmissionsLimitHandler();
+        }
+
+        if (!isset($handler)) {
+            return;
+        }
+
+        $router->setHandler($handler);
+        $handler->getApp()->run();
+        exit;
     }
 }
