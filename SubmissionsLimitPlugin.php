@@ -16,12 +16,15 @@ use APP\core\Application;
 use APP\facades\Repo;
 use PKP\plugins\Hook;
 use PKP\services\PKPSchemaService;
+use PKP\observers\events\SubmissionSubmitted;
+use Illuminate\Support\Facades\Event;
 use APP\pages\submission\SubmissionHandler;
 use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
 use APP\plugins\generic\submissionsLimit\classes\settings\Manage;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitChecker;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionException;
+use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitDAO;
 use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
 use APP\core\Services;
 use APP\plugins\generic\submissionsLimit\api\v1\submissionsLimit\SubmissionsLimitHandler;
@@ -45,6 +48,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
             Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
             Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);
+            Event::listen(SubmissionSubmitted::class, [$this, 'clearSubmissionException']);
 
             Hook::add('Dispatcher::dispatch', [$this, 'setupAPIHandler']);
         }
@@ -55,6 +59,11 @@ class SubmissionsLimitPlugin extends GenericPlugin
     public function getInstallEmailTemplatesFile()
     {
         return $this->getPluginPath() . '/emailTemplates.xml';
+    }
+
+    public function clearSubmissionException(SubmissionSubmitted $event): void
+    {
+        (new SubmissionLimitDAO())->clearExceptionRequestsForSubmission($event->submission->getId());
     }
 
     public function addUserExceptionSchema(string $hookName, array $params): bool

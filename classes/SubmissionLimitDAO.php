@@ -62,6 +62,31 @@ class SubmissionLimitDAO extends DAO
         ]);
     }
 
+    public function clearExceptionRequestsForSubmission(int $submissionId): void
+    {
+        $userId = DB::table('user_settings')
+            ->where('locale', '')
+            ->whereIn('setting_name', [
+                SubmissionException::REQUESTED_SUBMISSION,
+                SubmissionException::GRANTED_SUBMISSION,
+            ])
+            ->where('setting_value', (string) $submissionId)
+            ->value('user_id');
+        if ($userId === null) {
+            return;
+        }
+
+        DB::table('user_settings')
+            ->where('user_id', $userId)
+            ->where('locale', '')
+            ->whereIn('setting_name', [
+                SubmissionException::REQUESTED_SUBMISSION,
+                SubmissionException::GRANTED_SUBMISSION,
+                SubmissionException::TOKEN_HASH,
+            ])
+            ->delete();
+    }
+
     public function getContextManagers(int $contextId): array
     {
         return Repo::user()->getCollector()
