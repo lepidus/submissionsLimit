@@ -5,6 +5,7 @@ namespace APP\plugins\generic\submissionsLimit\classes\mail\mailables;
 use PKP\mail\Mailable;
 use PKP\mail\traits\Configurable;
 use PKP\security\Role;
+use PKP\context\Context;
 use APP\submission\Submission;
 
 class SubmissionExceptionRequest extends Mailable
@@ -17,9 +18,9 @@ class SubmissionExceptionRequest extends Mailable
     protected static array $fromRoleIds = [Role::ROLE_ID_AUTHOR];
     protected static array $toRoleIds = [Role::ROLE_ID_MANAGER];
 
-    public function __construct(Submission $submission, array $variables)
+    public function __construct(Context $context, Submission $submission, array $variables)
     {
-        parent::__construct([$submission]);
+        parent::__construct([$context, $submission]);
         $this->addData($variables);
     }
 

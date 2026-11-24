@@ -4,6 +4,7 @@ namespace APP\plugins\generic\submissionsLimit\classes;
 
 use APP\core\Application;
 use APP\core\Request;
+use APP\facades\Repo;
 use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
 use APP\submission\Submission;
 use Illuminate\Support\Facades\Mail;
@@ -83,7 +84,7 @@ class SubmissionExceptionService
             'grantUrl' => $escapeString($grantUrl),
         ];
 
-        $email = new SubmissionExceptionRequest($submission, $emailData);
+        $email = new SubmissionExceptionRequest($context, $submission, $emailData);
         $email->from($context->getData('contactEmail'), $context->getData('contactName'));
         $email->to(array_map(
             fn ($manager) => [
