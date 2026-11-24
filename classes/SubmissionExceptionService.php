@@ -72,23 +72,29 @@ class SubmissionExceptionService
             'submissionsLimit/exception/' . $submission->getId() . '/grant/' . $author->getId() . '/' . $token
         );
         $managers = $this->dao->getContextManagers($context->getId());
-        $emailTemplate = $this->dao->getExceptionEmailTemplate($context->getId());
-        $escape = fn ($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        $escapeString = fn ($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        $emailTemplate = Repo::emailTemplate()->getByKey(
+            $context->getId(),
+            'SUBMISSION_LIMIT_EXCEPTION_REQUEST'
+        );
+        $emailData = [
+            'authorName' => $escapeString($author->getFullName()),
+            'justification' => nl2br($escapeString($justification)),
+            'grantUrl' => $escapeString($grantUrl),
+        ];
 
-        $email = new SubmissionExceptionRequest();
-        $email->from($context->getData('contactEmail'), $context->getData('contactName'))
-            ->to($managers->map(fn ($manager) => [
+        $email = new SubmissionExceptionRequest($submission, $emailData);
+        $email->from($context->getData('contactEmail'), $context->getData('contactName'));
+        $email->to(array_map(
+            fn ($manager) => [
                 'email' => $manager->getEmail(),
-                'name' => $manager->getFullName(),
-            ])->values()->all())
-            ->subject($emailTemplate?->getLocalizedData('subject') ?? __('emails.submissionLimitExceptionRequest.subject'))
-            ->body($emailTemplate?->getLocalizedData('body') ?? __('emails.submissionLimitExceptionRequest.body'))
-            ->addData([
-                'authorName' => $escape($author->getFullName()),
-                'submissionTitle' => $escape($submission->getCurrentPublication()->getLocalizedFullTitle()),
-                'justification' => nl2br($escape($justification)),
-                'grantUrl' => $escape($grantUrl),
-            ]);
+                'name' => $manager->getFullName()
+            ],
+            $managers
+        ));
+        $email->subject($emailTemplate->getLocalizedData('subject'));
+        $email->body($emailTemplate->getLocalizedData('body'));
+
         Mail::send($email);
     }
 }

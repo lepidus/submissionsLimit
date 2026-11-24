@@ -4,9 +4,7 @@ namespace APP\plugins\generic\submissionsLimit\classes;
 
 use APP\facades\Repo;
 use APP\submission\Submission;
-use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
 use PKP\db\DAO;
-use PKP\emailTemplate\EmailTemplate;
 use PKP\security\Role;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\LazyCollection;
@@ -51,17 +49,13 @@ class SubmissionLimitDAO extends DAO
         ]);
     }
 
-    public function getContextManagers(int $contextId): LazyCollection
+    public function getContextManagers(int $contextId): array
     {
         return Repo::user()->getCollector()
             ->filterByContextIds([$contextId])
             ->filterByRoleIds([Role::ROLE_ID_MANAGER])
-            ->getMany();
-    }
-
-    public function getExceptionEmailTemplate(int $contextId): ?EmailTemplate
-    {
-        return Repo::emailTemplate()->getByKey($contextId, SubmissionExceptionRequest::getEmailTemplateKey());
+            ->getMany()
+            ->toArray();
     }
 
     public function getUserAuthorships(User $user): array
