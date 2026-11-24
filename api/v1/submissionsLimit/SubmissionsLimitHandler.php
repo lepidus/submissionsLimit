@@ -58,11 +58,11 @@ class SubmissionsLimitHandler extends APIHandler
             return $response->withJson([], 200);
         }
 
-        $validator = ValidatorFactory::make($params, [
-            'exceptionJustification' => ['required', 'string'],
-        ], [
-            'exceptionJustification.required' => __('plugins.generic.submissionsLimit.exception.justificationRequired'),
-        ]);
+        $validator = ValidatorFactory::make(
+            $params,
+            ['exceptionJustification' => ['required', 'string']],
+            ['exceptionJustification.required' => __('plugins.generic.submissionsLimit.exception.justificationRequired')]
+        );
         if ($validator->fails()) {
             return $response->withJson($validator->errors()->getMessages(), 400);
         }
@@ -100,10 +100,15 @@ class SubmissionsLimitHandler extends APIHandler
         }
 
         $message = __('plugins.generic.submissionsLimit.exception.' . $result);
-        $response->getBody()->write('<!doctype html><html><head><meta charset="utf-8"><title>'
+        $response->getBody()->write(
+            '<!doctype html><html><head><meta charset="utf-8"><title>'
             . htmlspecialchars(__('plugins.generic.submissionsLimit.displayName'), ENT_QUOTES, 'UTF-8')
-            . '</title></head><body><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p></body></html>');
-        return $response->withHeader('Content-Type', 'text/html; charset=utf-8')
-            ->withHeader('Cache-Control', 'no-store')->withHeader('Referrer-Policy', 'no-referrer')->withStatus(200);
+            . '</title></head><body><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p></body></html>'
+        );
+        return $response
+            ->withHeader('Content-Type', 'text/html; charset=utf-8')
+            ->withHeader('Cache-Control', 'no-store')
+            ->withHeader('Referrer-Policy', 'no-referrer')
+            ->withStatus(200);
     }
 }
