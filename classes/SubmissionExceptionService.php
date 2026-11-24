@@ -28,9 +28,9 @@ class SubmissionExceptionService
         }
 
         return $this->dao->withLockedUser($user->getId(), function ($author) use ($submission, $justification) {
-            $activeSubmission = $this->dao->getActiveExceptionSubmission($author);
-            if ($activeSubmission) {
-                if ($activeSubmission->getId() != $submission->getId()) {
+            $activeSubmissionId = $this->dao->getActiveExceptionSubmission($author->getId());
+            if ($activeSubmissionId) {
+                if ($activeSubmissionId != $submission->getId()) {
                     return 'activeRequest';
                 }
                 return SubmissionException::isGranted($author, $submission) ? 'granted' : 'pending';

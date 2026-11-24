@@ -38,10 +38,10 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if ($success && $this->getEnabled($mainContextId)) {
+            Hook::add('Schema::get::user', [$this, 'addUserExceptionSchema']);
             // Authentication may have cached the user schema before this plugin loaded.
             Services::get('schema')->get(PKPSchemaService::SCHEMA_USER, true);
 
-            Hook::add('Schema::get::user', [$this, 'addUserExceptionSchema']);
             Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
             Hook::add('Submission::validateSubmit', [$this, 'validateUserCanSubmit']);

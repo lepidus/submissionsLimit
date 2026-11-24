@@ -2,6 +2,7 @@
 
 namespace APP\plugins\generic\submissionsLimit\classes;
 
+use APP\facades\Repo;
 use APP\submission\Submission;
 use PKP\user\User;
 
@@ -11,9 +12,9 @@ class SubmissionException
     public const GRANTED_SUBMISSION = 'submissionsLimitExceptionGranted';
     public const TOKEN_HASH = 'submissionsLimitExceptionTokenHash';
 
-    public static function getActiveSubmission(User $user): ?Submission
+    public static function getActiveSubmission(User $user): ?int
     {
-        return (new SubmissionLimitDAO())->getActiveExceptionSubmission($user);
+        return (new SubmissionLimitDAO())->getActiveExceptionSubmission($user->getId());
     }
 
     public static function isGranted(User $user, Submission $submission): bool

@@ -21,9 +21,9 @@ class ExceptionSubmissionRequestForm extends FormComponent
     {
         $this->action = $action;
 
-        $activeSubmission = $user ? SubmissionException::getActiveSubmission($user) : null;
-        if ($activeSubmission) {
-            $messageKey = (int) $activeSubmission->getId() !== (int) $submission->getId()
+        $activeSubmissionId = $user ? SubmissionException::getActiveSubmission($user) : null;
+        if ($activeSubmissionId) {
+            $messageKey = (int) $activeSubmissionId !== (int) $submission->getId()
                 ? 'activeRequest'
                 : (SubmissionException::isGranted($user, $submission) ? 'granted' : 'pending');
             $this->addField(new FieldHTML('exceptionStatus', [

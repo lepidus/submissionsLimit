@@ -20,16 +20,29 @@ class SubmissionLimitDAO extends DAO
         });
     }
 
-    public function getActiveExceptionSubmission(User $user): ?Submission
+    public function getActiveExceptionSubmission(int $userId): ?int
     {
-        $submissionId = $user->getData(SubmissionException::REQUESTED_SUBMISSION)
-            ?: $user->getData(SubmissionException::GRANTED_SUBMISSION);
+        $settings = DB::table('user_settings')
+            ->where('user_id', $userId)
+            ->where('locale', '')
+            ->whereIn('setting_name', [
+                SubmissionException::REQUESTED_SUBMISSION,
+                SubmissionException::GRANTED_SUBMISSION,
+            ])
+            ->pluck('setting_value', 'setting_name');
+
+        $submissionId = $settings->get(SubmissionException::REQUESTED_SUBMISSION)
+            ?: $settings->get(SubmissionException::GRANTED_SUBMISSION);
         if (!$submissionId) {
             return null;
         }
 
-        $submission = Repo::submission()->get($submissionId);
-        return $submission && $submission->getData('submissionProgress') ? $submission : null;
+        $activeSubmissionId = DB::table('submissions')
+            ->where('submission_id', (int) $submissionId)
+            ->where('submission_progress', '<>', '')
+            ->value('submission_id');
+
+        return $activeSubmissionId === null ? null : (int) $activeSubmissionId;
     }
 
     public function saveExceptionRequest(User $user, int $submissionId, string $tokenHash): void
