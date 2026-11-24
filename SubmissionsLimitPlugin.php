@@ -15,6 +15,7 @@ use PKP\plugins\GenericPlugin;
 use APP\core\Application;
 use APP\facades\Repo;
 use PKP\plugins\Hook;
+use PKP\services\PKPSchemaService;
 use APP\pages\submission\SubmissionHandler;
 use APP\plugins\generic\submissionsLimit\classes\Authorship;
 use APP\plugins\generic\submissionsLimit\classes\settings\Actions;
@@ -37,6 +38,9 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if ($success && $this->getEnabled($mainContextId)) {
+            // Authentication may have cached the user schema before this plugin loaded.
+            Services::get('schema')->get(PKPSchemaService::SCHEMA_USER, true);
+
             Hook::add('Schema::get::user', [$this, 'addUserExceptionSchema']);
             Hook::add('TemplateManager::display', [$this, 'addToEditorsStep']);
             Hook::add('Template::SubmissionWizard::Section::Review', [$this, 'addTemplateToReviewStep']);
