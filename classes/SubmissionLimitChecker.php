@@ -1,3 +1,4 @@
+
 <?php
 
 namespace APP\plugins\generic\submissionsLimit\classes;
@@ -8,12 +9,14 @@ use PKP\user\User;
 
 class SubmissionLimitChecker
 {
+    private int $contextId;
     private int $singleAuthorshipLimitDays;
     private int $coauthorshipLimitDays;
     private SubmissionLimitDAO $dao;
 
-    public function __construct(int $singleAuthorshipLimitDays, int $coauthorshipLimitDays)
+    public function __construct(int $contextId, int $singleAuthorshipLimitDays, int $coauthorshipLimitDays)
     {
+        $this->contextId = $contextId;
         $this->singleAuthorshipLimitDays = $singleAuthorshipLimitDays;
         $this->coauthorshipLimitDays = $coauthorshipLimitDays;
         $this->dao = new SubmissionLimitDAO();
@@ -45,7 +48,7 @@ class SubmissionLimitChecker
 
     public function userIsUnderLimit(User $user): Authorship|false
     {
-        $authorships = $this->dao->getUserAuthorships($user);
+        $authorships = $this->dao->getUserAuthorships($this->contextId, $user);
 
         $singleAuthorship = $this->userHasSubmissionInLimit(
             $authorships,

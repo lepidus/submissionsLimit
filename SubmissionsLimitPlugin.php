@@ -216,7 +216,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
             return false;
         }
 
-        $checker = new SubmissionLimitChecker($limitSingle, $limitCoauthor);
+        $checker = new SubmissionLimitChecker($context->getId(), $limitSingle, $limitCoauthor);
         $limitAuthorship = $checker->userIsUnderLimit($user);
 
         if ($limitAuthorship instanceof Authorship) {

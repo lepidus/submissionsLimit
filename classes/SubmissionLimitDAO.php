@@ -106,7 +106,7 @@ class SubmissionLimitDAO extends DAO
             ->toArray();
     }
 
-    public function getUserAuthorships(User $user): array
+    public function getUserAuthorships(int $contextId, User $user): array
     {
         $email = trim((string) $user->getEmail());
         $orcid = trim((string) $user->getOrcid());
@@ -118,6 +118,7 @@ class SubmissionLimitDAO extends DAO
         $rows = DB::table('authors AS a')
             ->join('submissions AS s', 's.current_publication_id', '=', 'a.publication_id')
             ->whereNotNull('s.date_submitted')
+            ->where('s.context_id', '=', $contextId)
             ->where('s.submission_progress', '=', '')
             ->where(function ($query) use ($email, $orcid) {
                 if ($email !== '') {

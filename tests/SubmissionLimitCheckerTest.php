@@ -12,12 +12,14 @@ use PKP\user\User;
 class SubmissionLimitCheckerTest extends TestCase
 {
     private $checker;
+    private $contextId = 1;
     private $singleAuthorshipLimitDays = 30;
     private $coauthorshipLimitDays = 60;
 
     public function setUp(): void
     {
         $this->checker = new SubmissionLimitChecker(
+            $this->contextId,
             $this->singleAuthorshipLimitDays,
             $this->coauthorshipLimitDays
         );
