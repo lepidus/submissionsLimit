@@ -26,6 +26,11 @@ class SubmissionsLimitHandler extends APIHandler
                     'handler' => [$this, 'grantSubmissionException'],
                     'roles' => [Role::ROLE_ID_MANAGER],
                 ],
+                [
+                    'pattern' => $this->getEndpointPattern() . '/exception/{submissionId:\d+}/reject/{userId:\d+}/{token:[a-f0-9]{64}}',
+                    'handler' => [$this, 'rejectSubmissionException'],
+                    'roles' => [Role::ROLE_ID_MANAGER],
+                ],
             ],
             'PUT' => [
                 [
@@ -87,6 +92,16 @@ class SubmissionsLimitHandler extends APIHandler
 
     public function grantSubmissionException($slimRequest, $response, $args)
     {
+        return $this->decideSubmissionException($response, $args, false);
+    }
+
+    public function rejectSubmissionException($slimRequest, $response, $args)
+    {
+        return $this->decideSubmissionException($response, $args, true);
+    }
+
+    private function decideSubmissionException($response, $args, bool $reject)
+    {
         $request = $this->getRequest();
         if ($this->getApiToken() || $request->getSession()->getUserId() != $request->getUser()->getId()) {
             return $response->withStatus(403)->withJsonError('api.403.unauthorized');
@@ -94,7 +109,9 @@ class SubmissionsLimitHandler extends APIHandler
 
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $service = new SubmissionExceptionService($request);
-        $result = $service->grantException($args['userId'], $submission, $args['token']);
+        $result = $reject
+            ? $service->rejectException($args['userId'], $submission, $args['token'])
+            : $service->grantException($args['userId'], $submission, $args['token']);
         if ($result === 'invalidLink') {
             return $response->withStatus(400)->withJsonError('plugins.generic.submissionsLimit.exception.invalidLink');
         }

@@ -113,6 +113,45 @@ class SubmissionExceptionPersistenceTest extends TestCase
         }
     }
 
+    public function testRejectionDeletesAllExceptionSettingsWithoutSavingARejection(): void
+    {
+        $this->registerPlugin();
+        $user = new User();
+        $user->setId(42);
+        $user->setUsername('exception-author');
+        $user->setData(SubmissionException::REQUESTED_SUBMISSION, 123);
+        $user->setData(SubmissionException::TOKEN_HASH, hash('sha256', 'test-token'));
+
+        $originalDb = DB::getFacadeRoot();
+        $connection = new MySqlConnection(function () {
+            throw new \LogicException('Database access is disabled in this test.');
+        });
+        DB::swap($connection);
+        try {
+            $queries = $connection->pretend(function () use ($user) {
+                (new SubmissionLimitDAO())->rejectException($user);
+            });
+            $deletes = array_values(array_filter(
+                $queries,
+                fn ($query) => str_starts_with($query['query'], 'delete from `user_settings`')
+            ));
+            $this->assertNotEmpty($deletes);
+            $this->assertContains(42, $deletes[0]['bindings']);
+            foreach ([SubmissionException::REQUESTED_SUBMISSION, SubmissionException::GRANTED_SUBMISSION, SubmissionException::TOKEN_HASH] as $name) {
+                $this->assertContains($name, $deletes[0]['bindings']);
+            }
+            foreach ($this->getUserSettingsInsertBindings($queries) as $bindings) {
+                $this->assertNotContains($bindings[2], [
+                    SubmissionException::REQUESTED_SUBMISSION,
+                    SubmissionException::GRANTED_SUBMISSION,
+                    SubmissionException::TOKEN_HASH,
+                ]);
+            }
+        } finally {
+            DB::swap($originalDb);
+        }
+    }
+
     private function getUserSettingsInsertBindings(array $queries): array
     {
         return array_values(array_map(

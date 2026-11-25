@@ -63,6 +63,25 @@ class SubmissionExceptionService
         });
     }
 
+    public function rejectException(int $userId, Submission $submission, string $token): string
+    {
+        return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token) {
+            if (!$author || !hash_equals($author->getData(SubmissionException::TOKEN_HASH) ?? '', hash('sha256', $token))) {
+                return 'invalidLink';
+            }
+            if ($author->getData(SubmissionException::GRANTED_SUBMISSION) == $submission->getId()) {
+                return 'alreadyGranted';
+            }
+            if ($author->getData(SubmissionException::REQUESTED_SUBMISSION) != $submission->getId()
+                || !$submission->getData('submissionProgress')) {
+                return 'invalidLink';
+            }
+
+            $this->dao->rejectException($author);
+            return 'rejected';
+        });
+    }
+
     private function sendExceptionRequest(User $author, Submission $submission, string $justification, string $token): void
     {
         $context = $this->request->getContext();
@@ -71,6 +90,12 @@ class SubmissionExceptionService
             Application::ROUTE_API,
             $context->getPath(),
             'submissionsLimit/exception/' . $submission->getId() . '/grant/' . $author->getId() . '/' . $token
+        );
+        $rejectUrl = $this->request->getDispatcher()->url(
+            $this->request,
+            Application::ROUTE_API,
+            $context->getPath(),
+            'submissionsLimit/exception/' . $submission->getId() . '/reject/' . $author->getId() . '/' . $token
         );
         $managers = $this->dao->getContextManagers($context->getId());
         $escapeString = fn ($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
@@ -82,6 +107,7 @@ class SubmissionExceptionService
             'authorName' => $escapeString($author->getFullName()),
             'justification' => nl2br($escapeString($justification)),
             'grantUrl' => $escapeString($grantUrl),
+            'rejectUrl' => $escapeString($rejectUrl),
         ];
 
         $email = new SubmissionExceptionRequest($context, $submission, $emailData);

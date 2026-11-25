@@ -30,6 +30,7 @@ class SubmissionExceptionRequest extends Mailable
             'authorName' => __('emails.submissionLimitExceptionRequest.authorName'),
             'justification' => __('emails.submissionLimitExceptionRequest.justification'),
             'grantUrl' => __('emails.submissionLimitExceptionRequest.grantUrl'),
+            'rejectUrl' => __('emails.submissionLimitExceptionRequest.rejectUrl'),
         ];
     }
 }

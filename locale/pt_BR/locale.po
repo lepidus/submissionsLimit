@@ -83,6 +83,9 @@ msgstr "A exceção foi concedida. O autor já pode finalizar esta submissão."
 msgid "plugins.generic.submissionsLimit.exception.alreadyGranted"
 msgstr "A exceção para esta submissão já foi concedida ao usuário por um administrador."
 
+msgid "plugins.generic.submissionsLimit.exception.rejected"
+msgstr "O pedido de exceção foi rejeitado."
+
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "Você já possui uma solicitação de exceção pendente ou concedida. Finalize a submissão correspondente antes de solicitar outra exceção."
 
@@ -93,7 +96,7 @@ msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "Só é possível solicitar uma exceção para uma submissão ainda não finalizada."
 
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
-msgstr "Este link de concessão de exceção é inválido ou a solicitação não está mais disponível."
+msgstr "Este link de decisão sobre o pedido de exceção é inválido ou a solicitação não está mais disponível."
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "Não foi possível enviar a solicitação de exceção. Tente novamente."
