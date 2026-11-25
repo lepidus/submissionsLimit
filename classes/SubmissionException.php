@@ -11,6 +11,12 @@ class SubmissionException
     public const REQUESTED_SUBMISSION = 'submissionsLimitExceptionRequested';
     public const GRANTED_SUBMISSION = 'submissionsLimitExceptionGranted';
     public const TOKEN_HASH = 'submissionsLimitExceptionTokenHash';
+    public const TOKEN_EXPIRES_AT = 'submissionsLimitExceptionTokenExpiresAt';
+
+    public static function isDecisionTokenCurrent(int $expiresAt): bool
+    {
+        return $expiresAt > time();
+    }
 
     public static function getActiveSubmission(User $user): ?int
     {

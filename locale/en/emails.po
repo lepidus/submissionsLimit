@@ -22,7 +22,7 @@ msgstr ""
 "<p>{$justification}</p>"
 "<p><a href=\"{$grantUrl}\">Grant an exception for this submission</a></p>"
 "<p><a href=\"{$rejectUrl}\">Reject the exception request for this submission</a></p>"
-"<p>To grant or reject the exception request, open the corresponding link while logged in as a manager of this context.</p>"
+"<p>Open the corresponding link while logged in as a manager of this context, then confirm your decision on the page that opens.</p>"
 
 msgid "emails.submissionLimitExceptionRequest.authorName"
 msgstr "Name of the author requesting the exception"

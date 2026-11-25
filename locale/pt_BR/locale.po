@@ -86,6 +86,12 @@ msgstr "A exceção para esta submissão já foi concedida ao usuário por um ad
 msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "O pedido de exceção foi rejeitado."
 
+msgid "plugins.generic.submissionsLimit.exception.confirm.grant"
+msgstr "Conceder a exceção para a submissão «{$submissionTitle}»?"
+
+msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
+msgstr "Rejeitar o pedido de exceção para a submissão «{$submissionTitle}»?"
+
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "Você já possui uma solicitação de exceção pendente ou concedida. Finalize a submissão correspondente antes de solicitar outra exceção."
 
@@ -96,7 +102,7 @@ msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "Só é possível solicitar uma exceção para uma submissão ainda não finalizada."
 
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
-msgstr "Este link de decisão sobre o pedido de exceção é inválido ou a solicitação não está mais disponível."
+msgstr "O link de decisão é inválido, expirou ou a solicitação não está mais disponível."
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "Não foi possível enviar a solicitação de exceção. Tente novamente."

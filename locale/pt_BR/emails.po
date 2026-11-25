@@ -22,7 +22,7 @@ msgstr ""
 "<p>{$justification}</p>"
 "<p><a href=\"{$grantUrl}\">Conceder exceção para esta submissão</a></p>"
 "<p><a href=\"{$rejectUrl}\">Rejeitar pedido de exceção para esta submissão</a></p>"
-"<p>Para conceder ou rejeitar o pedido de exceção, acesse o link correspondente com uma sessão de administrador deste contexto.</p>"
+"<p>Acesse o link correspondente com uma sessão de administrador deste contexto e confirme a decisão na página que será aberta.</p>"
 
 msgid "emails.submissionLimitExceptionRequest.authorName"
 msgstr "Nome do autor que solicita a exceção"

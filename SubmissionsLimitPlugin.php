@@ -73,6 +73,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
             SubmissionException::REQUESTED_SUBMISSION => 'integer',
             SubmissionException::GRANTED_SUBMISSION => 'integer',
             SubmissionException::TOKEN_HASH => 'string',
+            SubmissionException::TOKEN_EXPIRES_AT => 'integer',
         ];
 
         foreach ($fields as $name => $type) {
@@ -240,7 +241,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if (str_contains($request->getRequestPath(), 'api/v1/submissionsLimit')) {
-            $handler = new SubmissionsLimitHandler();
+            $handler = new SubmissionsLimitHandler($this);
         }
 
         if (!isset($handler)) {

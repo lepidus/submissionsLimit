@@ -13,6 +13,8 @@ use PKP\user\User;
 
 class SubmissionExceptionService
 {
+    private const DECISION_TOKEN_TTL = 7 * 24 * 60 * 60;
+
     private Request $request;
     private SubmissionLimitDAO $dao;
 
@@ -38,7 +40,12 @@ class SubmissionExceptionService
             }
 
             $token = bin2hex(random_bytes(32));
-            $this->dao->saveExceptionRequest($author, $submission->getId(), hash('sha256', $token));
+            $this->dao->saveExceptionRequest(
+                $author,
+                $submission->getId(),
+                hash('sha256', $token),
+                time() + self::DECISION_TOKEN_TTL
+            );
             $this->sendExceptionRequestEmail($author, $submission, $justification, $token);
 
             return 'pending';
@@ -55,18 +62,17 @@ class SubmissionExceptionService
         return $this->decideException($userId, $submission, $token, true);
     }
 
+    public function getDecisionStatus(int $userId, Submission $submission, string $token): string
+    {
+        return $this->validateDecision(Repo::user()->get($userId), $submission, $token);
+    }
+
     private function decideException(int $userId, Submission $submission, string $token, bool $reject): string
     {
         return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token, $reject) {
-            if (!$author || !hash_equals($author->getData(SubmissionException::TOKEN_HASH) ?? '', hash('sha256', $token))) {
-                return 'invalidLink';
-            }
-            if ($author->getData(SubmissionException::GRANTED_SUBMISSION) == $submission->getId()) {
-                return 'alreadyGranted';
-            }
-            if ($author->getData(SubmissionException::REQUESTED_SUBMISSION) != $submission->getId()
-                || !$submission->getData('submissionProgress')) {
-                return 'invalidLink';
+            $status = $this->validateDecision($author, $submission, $token);
+            if ($status !== 'pending') {
+                return $status;
             }
 
             if ($reject) {
@@ -79,6 +85,24 @@ class SubmissionExceptionService
             $this->sendExceptionDecisionEmail($author, $submission, $result);
             return $result;
         });
+    }
+
+    private function validateDecision(?User $author, Submission $submission, string $token): string
+    {
+        if (!$author || !$submission->getData('submissionProgress')
+            || !SubmissionException::isDecisionTokenCurrent((int) $author->getData(SubmissionException::TOKEN_EXPIRES_AT))
+            || !hash_equals($author->getData(SubmissionException::TOKEN_HASH) ?? '', hash('sha256', $token))) {
+            return 'invalidLink';
+        }
+
+        $submissionId = (int) $submission->getId();
+        if ((int) $author->getData(SubmissionException::GRANTED_SUBMISSION) === $submissionId) {
+            return 'alreadyGranted';
+        }
+
+        return (int) $author->getData(SubmissionException::REQUESTED_SUBMISSION) === $submissionId
+            ? 'pending'
+            : 'invalidLink';
     }
 
     private function sendExceptionDecisionEmail(User $author, Submission $submission, string $result): void

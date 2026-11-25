@@ -28,11 +28,15 @@ class SubmissionLimitDAO extends DAO
             ->whereIn('setting_name', [
                 SubmissionException::REQUESTED_SUBMISSION,
                 SubmissionException::GRANTED_SUBMISSION,
+                SubmissionException::TOKEN_EXPIRES_AT,
             ])
             ->pluck('setting_value', 'setting_name');
 
-        $submissionId = $settings->get(SubmissionException::REQUESTED_SUBMISSION)
-            ?: $settings->get(SubmissionException::GRANTED_SUBMISSION);
+        $submissionId = $settings->get(SubmissionException::GRANTED_SUBMISSION);
+        $expiresAt = (int) $settings->get(SubmissionException::TOKEN_EXPIRES_AT);
+        if (!$submissionId && SubmissionException::isDecisionTokenCurrent($expiresAt)) {
+            $submissionId = $settings->get(SubmissionException::REQUESTED_SUBMISSION);
+        }
         if (!$submissionId) {
             return null;
         }
@@ -45,12 +49,13 @@ class SubmissionLimitDAO extends DAO
         return $activeSubmissionId === null ? null : (int) $activeSubmissionId;
     }
 
-    public function saveExceptionRequest(User $user, int $submissionId, string $tokenHash): void
+    public function saveExceptionRequest(User $user, int $submissionId, string $tokenHash, int $expiresAt): void
     {
         Repo::user()->edit($user, [
             SubmissionException::REQUESTED_SUBMISSION => $submissionId,
             SubmissionException::GRANTED_SUBMISSION => null,
             SubmissionException::TOKEN_HASH => $tokenHash,
+            SubmissionException::TOKEN_EXPIRES_AT => $expiresAt,
         ]);
     }
 
@@ -93,6 +98,7 @@ class SubmissionLimitDAO extends DAO
                 SubmissionException::REQUESTED_SUBMISSION,
                 SubmissionException::GRANTED_SUBMISSION,
                 SubmissionException::TOKEN_HASH,
+                SubmissionException::TOKEN_EXPIRES_AT,
             ])
             ->delete();
     }

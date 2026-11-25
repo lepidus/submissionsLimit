@@ -1,4 +1,3 @@
-
 <?php
 
 namespace APP\plugins\generic\submissionsLimit\classes;

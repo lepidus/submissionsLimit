@@ -85,6 +85,12 @@ msgstr "A manager has already granted the user an exception for this submission.
 msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "The exception request has been rejected."
 
+msgid "plugins.generic.submissionsLimit.exception.confirm.grant"
+msgstr "Grant an exception for the submission “{$submissionTitle}”?"
+
+msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
+msgstr "Reject the exception request for the submission “{$submissionTitle}”?"
+
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "You already have a pending or granted exception request. Finish the corresponding submission before requesting another exception."
 
@@ -95,7 +101,7 @@ msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "An exception can only be requested for a submission that has not been finalized."
 
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
-msgstr "This exception request decision link is invalid or the request is no longer available."
+msgstr "The decision link is invalid, has expired, or the request is no longer available."
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "The exception request could not be sent. Please try again."

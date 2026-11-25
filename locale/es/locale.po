@@ -85,6 +85,12 @@ msgstr "Un administrador ya ha concedido al usuario una excepción para este env
 msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "La solicitud de excepción se ha rechazado."
 
+msgid "plugins.generic.submissionsLimit.exception.confirm.grant"
+msgstr "¿Conceder la excepción para el envío «{$submissionTitle}»?"
+
+msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
+msgstr "¿Rechazar la solicitud de excepción para el envío «{$submissionTitle}»?"
+
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "Ya tiene una solicitud de excepción pendiente o concedida. Finalice el envío correspondiente antes de solicitar otra excepción."
 
@@ -95,7 +101,7 @@ msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
 msgstr "Solo se puede solicitar una excepción para un envío que aún no se ha finalizado."
 
 msgid "plugins.generic.submissionsLimit.exception.invalidLink"
-msgstr "Este enlace de decisión sobre la solicitud de excepción no es válido o la solicitud ya no está disponible."
+msgstr "El enlace de decisión no es válido, ha caducado o la solicitud ya no está disponible."
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "No se pudo enviar la solicitud de excepción. Inténtelo de nuevo."
