@@ -99,3 +99,6 @@ msgstr "Este enlace de decisión sobre la solicitud de excepción no es válido 
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "No se pudo enviar la solicitud de excepción. Inténtelo de nuevo."
+
+msgid "plugins.generic.submissionsLimit.exception.decisionFailed"
+msgstr "No se pudo procesar la decisión ni enviar la notificación al autor. Inténtelo de nuevo."

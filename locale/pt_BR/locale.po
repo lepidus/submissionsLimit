@@ -100,3 +100,6 @@ msgstr "Este link de decisão sobre o pedido de exceção é inválido ou a soli
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "Não foi possível enviar a solicitação de exceção. Tente novamente."
+
+msgid "plugins.generic.submissionsLimit.exception.decisionFailed"
+msgstr "Não foi possível processar a decisão e enviar a notificação ao autor. Tente novamente."

@@ -109,9 +109,14 @@ class SubmissionsLimitHandler extends APIHandler
 
         $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
         $service = new SubmissionExceptionService($request);
-        $result = $reject
-            ? $service->rejectException($args['userId'], $submission, $args['token'])
-            : $service->grantException($args['userId'], $submission, $args['token']);
+        try {
+            $result = $reject
+                ? $service->rejectException($args['userId'], $submission, $args['token'])
+                : $service->grantException($args['userId'], $submission, $args['token']);
+        } catch (Throwable $exception) {
+            error_log('SubmissionsLimit: failed to decide a submission exception: ' . $exception->getMessage());
+            return $response->withStatus(500)->withJsonError('plugins.generic.submissionsLimit.exception.decisionFailed');
+        }
         if ($result === 'invalidLink') {
             return $response->withStatus(400)->withJsonError('plugins.generic.submissionsLimit.exception.invalidLink');
         }

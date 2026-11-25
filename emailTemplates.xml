@@ -7,4 +7,10 @@
         subject="emails.submissionLimitExceptionRequest.subject"
         body="emails.submissionLimitExceptionRequest.body"
     />
+    <email
+        key="SUBMISSION_LIMIT_EXCEPTION_DECISION"
+        name="emails.submissionLimitExceptionDecision.name"
+        subject="emails.submissionLimitExceptionDecision.subject"
+        body="emails.submissionLimitExceptionDecision.body"
+    />
 </emails>

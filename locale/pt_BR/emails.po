@@ -35,3 +35,28 @@ msgstr "Link para conceder a exceção para esta submissão"
 
 msgid "emails.submissionLimitExceptionRequest.rejectUrl"
 msgstr "Link para rejeitar o pedido de exceção para esta submissão"
+
+msgid "emails.submissionLimitExceptionDecision.name"
+msgstr "Decisão sobre solicitação de exceção ao limite de submissões"
+
+msgid "emails.submissionLimitExceptionDecision.description"
+msgstr "Notifica o autor quando sua solicitação de exceção ao limite de submissões é aceita ou rejeitada."
+
+msgid "emails.submissionLimitExceptionDecision.subject"
+msgstr "Decisão sobre sua solicitação de exceção ao limite de submissões"
+
+msgid "emails.submissionLimitExceptionDecision.body"
+msgstr ""
+"<p>Prezado(a) {$authorName},</p>"
+"<p>{$decisionMessage}</p>"
+"<p>Submissão: \"{$submissionTitle}\".</p>"
+"<p><a href=\"{$submissionWizardUrl}\">Acessar submissão</a></p>"
+
+msgid "emails.submissionLimitExceptionDecision.decisionMessage"
+msgstr "Resultado da solicitação de exceção e orientações para o autor"
+
+msgid "emails.submissionLimitExceptionDecision.granted"
+msgstr "Sua solicitação de exceção ao limite de submissões foi aceita. Você já pode finalizar esta submissão."
+
+msgid "emails.submissionLimitExceptionDecision.rejected"
+msgstr "Sua solicitação de exceção ao limite de submissões foi rejeitada."

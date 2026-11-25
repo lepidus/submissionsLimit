@@ -99,3 +99,6 @@ msgstr "This exception request decision link is invalid or the request is no lon
 
 msgid "plugins.generic.submissionsLimit.exception.sendFailed"
 msgstr "The exception request could not be sent. Please try again."
+
+msgid "plugins.generic.submissionsLimit.exception.decisionFailed"
+msgstr "The decision could not be processed and the author could not be notified. Please try again."

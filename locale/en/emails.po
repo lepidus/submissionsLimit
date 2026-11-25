@@ -35,3 +35,28 @@ msgstr "Link to grant the exception for this submission"
 
 msgid "emails.submissionLimitExceptionRequest.rejectUrl"
 msgstr "Link to reject the exception request for this submission"
+
+msgid "emails.submissionLimitExceptionDecision.name"
+msgstr "Submission limit exception decision"
+
+msgid "emails.submissionLimitExceptionDecision.description"
+msgstr "Notifies the author when their submission limit exception request is granted or rejected."
+
+msgid "emails.submissionLimitExceptionDecision.subject"
+msgstr "Decision on your submission limit exception request"
+
+msgid "emails.submissionLimitExceptionDecision.body"
+msgstr ""
+"<p>Dear {$authorName},</p>"
+"<p>{$decisionMessage}</p>"
+"<p>Submission: \"{$submissionTitle}\".</p>"
+"<p><a href=\"{$submissionWizardUrl}\">Access submission</a></p>"
+
+msgid "emails.submissionLimitExceptionDecision.decisionMessage"
+msgstr "Exception request outcome and instructions for the author"
+
+msgid "emails.submissionLimitExceptionDecision.granted"
+msgstr "Your submission limit exception request has been granted. You can now finish this submission."
+
+msgid "emails.submissionLimitExceptionDecision.rejected"
+msgstr "Your submission limit exception request has been rejected."

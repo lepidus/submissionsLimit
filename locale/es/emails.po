@@ -35,3 +35,28 @@ msgstr "Enlace para conceder la excepción para este envío"
 
 msgid "emails.submissionLimitExceptionRequest.rejectUrl"
 msgstr "Enlace para rechazar la solicitud de excepción para este envío"
+
+msgid "emails.submissionLimitExceptionDecision.name"
+msgstr "Decisión sobre la solicitud de excepción al límite de envíos"
+
+msgid "emails.submissionLimitExceptionDecision.description"
+msgstr "Notifica al autor cuando su solicitud de excepción al límite de envíos es aceptada o rechazada."
+
+msgid "emails.submissionLimitExceptionDecision.subject"
+msgstr "Decisión sobre su solicitud de excepción al límite de envíos"
+
+msgid "emails.submissionLimitExceptionDecision.body"
+msgstr ""
+"<p>Estimado/a {$authorName}:</p>"
+"<p>{$decisionMessage}</p>"
+"<p>Envío: \"{$submissionTitle}\".</p>"
+"<p><a href=\"{$submissionWizardUrl}\">Acceder al envío</a></p>"
+
+msgid "emails.submissionLimitExceptionDecision.decisionMessage"
+msgstr "Resultado de la solicitud de excepción e instrucciones para el autor"
+
+msgid "emails.submissionLimitExceptionDecision.granted"
+msgstr "Su solicitud de excepción al límite de envíos ha sido aceptada. Ya puede finalizar este envío."
+
+msgid "emails.submissionLimitExceptionDecision.rejected"
+msgstr "Su solicitud de excepción al límite de envíos ha sido rechazada."

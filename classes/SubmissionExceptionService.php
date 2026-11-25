@@ -5,6 +5,7 @@ namespace APP\plugins\generic\submissionsLimit\classes;
 use APP\core\Application;
 use APP\core\Request;
 use APP\facades\Repo;
+use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionDecision;
 use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
 use APP\submission\Submission;
 use Illuminate\Support\Facades\Mail;
@@ -38,7 +39,7 @@ class SubmissionExceptionService
 
             $token = bin2hex(random_bytes(32));
             $this->dao->saveExceptionRequest($author, $submission->getId(), hash('sha256', $token));
-            $this->sendExceptionRequest($author, $submission, $justification, $token);
+            $this->sendExceptionRequestEmail($author, $submission, $justification, $token);
 
             return 'pending';
         });
@@ -70,15 +71,42 @@ class SubmissionExceptionService
 
             if ($reject) {
                 $this->dao->rejectException($author);
-                return 'rejected';
+            } else {
+                $this->dao->grantException($author, $submission->getId());
             }
 
-            $this->dao->grantException($author, $submission->getId());
-            return 'granted';
+            $result = $reject ? 'rejected' : 'granted';
+            $this->sendExceptionDecisionEmail($author, $submission, $result);
+            return $result;
         });
     }
 
-    private function sendExceptionRequest(User $author, Submission $submission, string $justification, string $token): void
+    private function sendExceptionDecisionEmail(User $author, Submission $submission, string $result): void
+    {
+        $context = $this->request->getContext();
+        $emailTemplate = Repo::emailTemplate()->getByKey(
+            $context->getId(),
+            'SUBMISSION_LIMIT_EXCEPTION_DECISION'
+        );
+        $emailData = [
+            'authorName' => htmlspecialchars($author->getFullName(), ENT_QUOTES, 'UTF-8'),
+            'decisionMessage' => htmlspecialchars(
+                __('emails.submissionLimitExceptionDecision.' . $result),
+                ENT_QUOTES,
+                'UTF-8'
+            ),
+        ];
+
+        $email = new SubmissionExceptionDecision($context, $submission, $emailData);
+        $email->from($context->getData('contactEmail'), $context->getData('contactName'));
+        $email->to($author->getEmail(), $author->getFullName());
+        $email->subject($emailTemplate->getLocalizedData('subject'));
+        $email->body($emailTemplate->getLocalizedData('body'));
+
+        Mail::send($email);
+    }
+
+    private function sendExceptionRequestEmail(User $author, Submission $submission, string $justification, string $token): void
     {
         $context = $this->request->getContext();
         $grantUrl = $this->request->getDispatcher()->url(
