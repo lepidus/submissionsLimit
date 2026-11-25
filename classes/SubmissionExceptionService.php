@@ -46,26 +46,17 @@ class SubmissionExceptionService
 
     public function grantException(int $userId, Submission $submission, string $token): string
     {
-        return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token) {
-            if (!$author || !hash_equals($author->getData(SubmissionException::TOKEN_HASH) ?? '', hash('sha256', $token))) {
-                return 'invalidLink';
-            }
-            if ($author->getData(SubmissionException::GRANTED_SUBMISSION) == $submission->getId()) {
-                return 'alreadyGranted';
-            }
-            if ($author->getData(SubmissionException::REQUESTED_SUBMISSION) != $submission->getId()
-                || !$submission->getData('submissionProgress')) {
-                return 'invalidLink';
-            }
-
-            $this->dao->grantException($author, $submission->getId());
-            return 'granted';
-        });
+        return $this->decideException($userId, $submission, $token, false);
     }
 
     public function rejectException(int $userId, Submission $submission, string $token): string
     {
-        return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token) {
+        return $this->decideException($userId, $submission, $token, true);
+    }
+
+    private function decideException(int $userId, Submission $submission, string $token, bool $reject): string
+    {
+        return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token, $reject) {
             if (!$author || !hash_equals($author->getData(SubmissionException::TOKEN_HASH) ?? '', hash('sha256', $token))) {
                 return 'invalidLink';
             }
@@ -77,8 +68,13 @@ class SubmissionExceptionService
                 return 'invalidLink';
             }
 
-            $this->dao->rejectException($author);
-            return 'rejected';
+            if ($reject) {
+                $this->dao->rejectException($author);
+                return 'rejected';
+            }
+
+            $this->dao->grantException($author, $submission->getId());
+            return 'granted';
         });
     }
 

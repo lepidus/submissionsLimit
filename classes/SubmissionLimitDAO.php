@@ -64,11 +64,7 @@ class SubmissionLimitDAO extends DAO
 
     public function rejectException(User $user): void
     {
-        Repo::user()->edit($user, [
-            SubmissionException::REQUESTED_SUBMISSION => null,
-            SubmissionException::GRANTED_SUBMISSION => null,
-            SubmissionException::TOKEN_HASH => null,
-        ]);
+        $this->clearExceptionRequestsForUser($user->getId());
     }
 
     public function clearExceptionRequestsForSubmission(int $submissionId): void
@@ -85,6 +81,11 @@ class SubmissionLimitDAO extends DAO
             return;
         }
 
+        $this->clearExceptionRequestsForUser((int) $userId);
+    }
+
+    private function clearExceptionRequestsForUser(int $userId): void
+    {
         DB::table('user_settings')
             ->where('user_id', $userId)
             ->where('locale', '')
