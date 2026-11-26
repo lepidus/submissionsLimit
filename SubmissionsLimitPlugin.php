@@ -29,9 +29,12 @@ use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExcept
 use APP\core\Services;
 use APP\plugins\generic\submissionsLimit\api\v1\submissionsLimit\SubmissionsLimitHandler;
 use APP\plugins\generic\submissionsLimit\classes\components\forms\ExceptionSubmissionRequestForm;
+use APP\plugins\generic\submissionsLimit\pages\ExceptionDecisionPageHandler;
 
 class SubmissionsLimitPlugin extends GenericPlugin
 {
+    public const DECISION_PAGE = 'submissionsLimit';
+
     public function register($category, $path, $mainContextId = null)
     {
         $success = parent::register($category, $path, $mainContextId);
@@ -51,6 +54,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
             Event::listen(SubmissionSubmitted::class, [$this, 'clearSubmissionException']);
 
             Hook::add('Dispatcher::dispatch', [$this, 'setupAPIHandler']);
+            Hook::add('LoadHandler', [$this, 'setupDecisionHandler']);
         }
 
         return $success;
@@ -231,6 +235,16 @@ class SubmissionsLimitPlugin extends GenericPlugin
         return $limitAuthorship;
     }
 
+    public function setupDecisionHandler(string $hookName, array $params): bool
+    {
+        if ($params[0] !== self::DECISION_PAGE || $params[1] !== 'decision') {
+            return Hook::CONTINUE;
+        }
+
+        $params[3] = new ExceptionDecisionPageHandler($this);
+        return true;
+    }
+
     public function setupAPIHandler(string $hookname, array $params): void
     {
         $request = $params[0];
@@ -241,7 +255,7 @@ class SubmissionsLimitPlugin extends GenericPlugin
         }
 
         if (str_contains($request->getRequestPath(), 'api/v1/submissionsLimit')) {
-            $handler = new SubmissionsLimitHandler($this);
+            $handler = new SubmissionsLimitHandler();
         }
 
         if (!isset($handler)) {

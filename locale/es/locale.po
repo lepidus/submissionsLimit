@@ -86,10 +86,10 @@ msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "La solicitud de excepción se ha rechazado."
 
 msgid "plugins.generic.submissionsLimit.exception.confirm.grant"
-msgstr "¿Conceder la excepción para el envío «{$submissionTitle}»?"
+msgstr "¿Conceder la excepción para el envío \"{$submissionTitle}\"?"
 
 msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
-msgstr "¿Rechazar la solicitud de excepción para el envío «{$submissionTitle}»?"
+msgstr "¿Rechazar la solicitud de excepción para el envío \"{$submissionTitle}\"?"
 
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "Ya tiene una solicitud de excepción pendiente o concedida. Finalice el envío correspondiente antes de solicitar otra excepción."

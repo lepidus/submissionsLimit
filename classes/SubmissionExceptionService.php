@@ -5,6 +5,7 @@ namespace APP\plugins\generic\submissionsLimit\classes;
 use APP\core\Application;
 use APP\core\Request;
 use APP\facades\Repo;
+use APP\plugins\generic\submissionsLimit\SubmissionsLimitPlugin;
 use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionDecision;
 use APP\plugins\generic\submissionsLimit\classes\mail\mailables\SubmissionExceptionRequest;
 use APP\submission\Submission;
@@ -135,15 +136,19 @@ class SubmissionExceptionService
         $context = $this->request->getContext();
         $grantUrl = $this->request->getDispatcher()->url(
             $this->request,
-            Application::ROUTE_API,
+            Application::ROUTE_PAGE,
             $context->getPath(),
-            'submissionsLimit/exception/' . $submission->getId() . '/grant/' . $author->getId() . '/' . $token
+            SubmissionsLimitPlugin::DECISION_PAGE,
+            'decision',
+            [$submission->getId(), 'grant', $author->getId(), $token]
         );
         $rejectUrl = $this->request->getDispatcher()->url(
             $this->request,
-            Application::ROUTE_API,
+            Application::ROUTE_PAGE,
             $context->getPath(),
-            'submissionsLimit/exception/' . $submission->getId() . '/reject/' . $author->getId() . '/' . $token
+            SubmissionsLimitPlugin::DECISION_PAGE,
+            'decision',
+            [$submission->getId(), 'reject', $author->getId(), $token]
         );
         $managers = $this->dao->getContextManagers($context->getId());
         $escapeString = fn ($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

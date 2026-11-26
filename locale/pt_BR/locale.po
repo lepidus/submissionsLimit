@@ -87,10 +87,10 @@ msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "O pedido de exceção foi rejeitado."
 
 msgid "plugins.generic.submissionsLimit.exception.confirm.grant"
-msgstr "Conceder a exceção para a submissão «{$submissionTitle}»?"
+msgstr "Conceder a exceção para a submissão \"{$submissionTitle}\"?"
 
 msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
-msgstr "Rejeitar o pedido de exceção para a submissão «{$submissionTitle}»?"
+msgstr "Rejeitar o pedido de exceção para a submissão \"{$submissionTitle}\"?"
 
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "Você já possui uma solicitação de exceção pendente ou concedida. Finalize a submissão correspondente antes de solicitar outra exceção."
