@@ -15,4 +15,97 @@ msgid "plugins.generic.submissionsLimit.displayName"
 msgstr "Limite de Submissões"
 
 msgid "plugins.generic.submissionsLimit.description"
-msgstr "Permite o estabelecimento de um limite máximo de submissões que autores podem realizar dentro de um determinado período de tempo"
+msgstr "Permite estabelecer um limite máximo de submissões que autores podem realizar dentro de um determinado período de tempo"
+
+msgid "plugins.generic.submissionsLimit.settings.description"
+msgstr "O limite de submissão se aplica aos autores que realizaram uma submissão como único(a) autor(a) ou que foram listados como coautor(a) de uma submissão, mesmo que não a tenham submetido.<br><br>"
+" O limite é aplicado a partir do dia em que a submissão é finalizada, respeitando os valores definidos nos campos abaixo para cada caso."
+" Durante esse prazo, os autores poderão criar rascunhos de submissões, mas só poderão finalizá-las após o término do limite de tempo.<br><br>"
+" Para identificar se um usuário é coautor em uma submissão, utilizamos o seu ORCID ou e-mail."
+
+
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle"
+msgstr "Intervalo de tempo para Autoria Única (dias)"
+
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalSingle.description"
+msgstr "Número de dias que os autores devem aguardar após uma submissão onde são o(a) único(a) autor(a)"
+
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor"
+msgstr "Intervalo de tempo para Coatoria (dias)"
+
+msgid "plugins.generic.submissionsLimit.settings.timeIntervalCoauthor.description"
+msgstr "Número de dias que os autores devem aguardar após uma submissão onde são um dos coautores"
+
+msgid "plugins.generic.submissionsLimit.settings.invalidValue.timeInterval"
+msgstr "Informe um número inteiro maior que zero para o intervalo de tempo."
+
+
+msgid "plugins.generic.submissionsLimit.stepSection.name"
+msgstr "Limite de Submissões"
+
+msgid "plugins.generic.submissionsLimit.stepSection.description"
+msgstr "Verifique o painel ao lado para mais informações sobre o limite de submissões aplicado."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.single"
+msgstr "Você não poderá finalizar a submissão, visto que consta como autor(a) da submissão abaixo."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.limitMessage.coauthor"
+msgstr "Você não poderá finalizar a submissão, visto que consta como um dos autores da submissão abaixo."
+
+msgid "plugins.generic.submissionsLimit.reviewStep.submittedMessage"
+msgstr "Submetida em {$dateSubmitted}"
+
+msgid "plugins.generic.submissionsLimit.reviewStep.requestMessage"
+msgstr "Para solicitar uma exceção para esta submissão, retorne ao formulário no passo \"Para Leitores\"."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.single"
+msgstr "Você não poderá finalizar esta submissão, visto que consta como autor(a) na submissão \"{$submissionTitle}\"."
+" O período para realizar novas submissões de autoria única é de {$limitDays} dias."
+" Você poderá realizar novas submissões a partir do dia {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.notice.coauthor"
+msgstr "Você não poderá finalizar esta submissão, visto que consta como um dos autores da submissão \"{$submissionTitle}\"."
+" O período para realizar novas submissões em coautoria é de {$limitDays} dias."
+" Você poderá realizar novas submissões a partir do dia {$renewalDate}."
+
+msgid "plugins.generic.submissionsLimit.exception.request"
+msgstr "Deseja solicitar uma exceção ao limite para esta submissão?"
+
+msgid "plugins.generic.submissionsLimit.exception.justification"
+msgstr "Justificativa para a solicitação"
+
+msgid "plugins.generic.submissionsLimit.exception.pending"
+msgstr "A solicitação de exceção para esta submissão foi enviada aos administradores e aguarda aprovação."
+
+msgid "plugins.generic.submissionsLimit.exception.granted"
+msgstr "A exceção foi concedida. O autor já pode finalizar esta submissão."
+
+msgid "plugins.generic.submissionsLimit.exception.alreadyGranted"
+msgstr "A exceção para esta submissão já foi concedida ao usuário por um administrador."
+
+msgid "plugins.generic.submissionsLimit.exception.rejected"
+msgstr "O pedido de exceção foi rejeitado."
+
+msgid "plugins.generic.submissionsLimit.exception.confirm.grant"
+msgstr "Conceder a exceção para a submissão \"{$submissionTitle}\"?"
+
+msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
+msgstr "Rejeitar o pedido de exceção para a submissão \"{$submissionTitle}\"?"
+
+msgid "plugins.generic.submissionsLimit.exception.activeRequest"
+msgstr "Você já possui uma solicitação de exceção pendente ou concedida. Finalize a submissão correspondente antes de solicitar outra exceção."
+
+msgid "plugins.generic.submissionsLimit.exception.justificationRequired"
+msgstr "Informe uma justificativa para solicitar a exceção."
+
+msgid "plugins.generic.submissionsLimit.exception.invalidSubmission"
+msgstr "Só é possível solicitar uma exceção para uma submissão ainda não finalizada."
+
+msgid "plugins.generic.submissionsLimit.exception.invalidLink"
+msgstr "O link de decisão é inválido, expirou ou a solicitação não está mais disponível."
+
+msgid "plugins.generic.submissionsLimit.exception.sendFailed"
+msgstr "Não foi possível enviar a solicitação de exceção. Tente novamente."
+
+msgid "plugins.generic.submissionsLimit.exception.decisionFailed"
+msgstr "Não foi possível processar a decisão e enviar a notificação ao autor. Tente novamente."
