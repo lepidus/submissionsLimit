@@ -75,13 +75,16 @@ msgid "plugins.generic.submissionsLimit.exception.justification"
 msgstr "Justificativa para a solicitação"
 
 msgid "plugins.generic.submissionsLimit.exception.pending"
-msgstr "A solicitação de exceção para esta submissão foi enviada aos administradores e aguarda aprovação."
+msgstr "A solicitação de exceção para esta submissão aguarda aprovação."
+
+msgid "plugins.generic.submissionsLimit.exception.noSectionEditors"
+msgstr "Não foi possível enviar a solicitação de exceção porque não há editores ativos atribuídos à seção desta submissão."
 
 msgid "plugins.generic.submissionsLimit.exception.granted"
 msgstr "A exceção foi concedida. O autor já pode finalizar esta submissão."
 
 msgid "plugins.generic.submissionsLimit.exception.alreadyGranted"
-msgstr "A exceção para esta submissão já foi concedida ao usuário por um administrador."
+msgstr "Já foi concedida uma exceção para esta submissão."
 
 msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "O pedido de exceção foi rejeitado."

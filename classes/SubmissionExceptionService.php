@@ -40,6 +40,11 @@ class SubmissionExceptionService
                 return SubmissionException::isGranted($author, $submission) ? 'granted' : 'pending';
             }
 
+            $editors = $this->dao->getSectionEditors($submission);
+            if (!$editors) {
+                return 'noSectionEditors';
+            }
+
             $token = bin2hex(random_bytes(32));
             $this->dao->saveExceptionRequest(
                 $author,
@@ -47,7 +52,7 @@ class SubmissionExceptionService
                 hash('sha256', $token),
                 time() + self::DECISION_TOKEN_TTL
             );
-            $this->sendExceptionRequestEmail($author, $submission, $justification, $token);
+            $this->sendExceptionRequestEmail($author, $submission, $justification, $token, $editors);
 
             return 'pending';
         });
@@ -131,8 +136,13 @@ class SubmissionExceptionService
         Mail::send($email);
     }
 
-    private function sendExceptionRequestEmail(User $author, Submission $submission, string $justification, string $token): void
-    {
+    private function sendExceptionRequestEmail(
+        User $author,
+        Submission $submission,
+        string $justification,
+        string $token,
+        array $editors
+    ): void {
         $context = $this->request->getContext();
         $grantUrl = $this->request->getDispatcher()->url(
             $this->request,
@@ -150,7 +160,6 @@ class SubmissionExceptionService
             'decision',
             [$submission->getId(), 'reject', $author->getId(), $token]
         );
-        $managers = $this->dao->getContextManagers($context->getId());
         $escapeString = fn ($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
         $emailTemplate = Repo::emailTemplate()->getByKey(
             $context->getId(),
@@ -166,11 +175,11 @@ class SubmissionExceptionService
         $email = new SubmissionExceptionRequest($context, $submission, $emailData);
         $email->from($context->getData('contactEmail'), $context->getData('contactName'));
         $email->to(array_map(
-            fn ($manager) => [
-                'email' => $manager->getEmail(),
-                'name' => $manager->getFullName()
+            fn (User $editor) => [
+                'email' => $editor->getEmail(),
+                'name' => $editor->getFullName()
             ],
-            $managers
+            $editors
         ));
         $email->subject($emailTemplate->getLocalizedData('subject'));
         $email->body($emailTemplate->getLocalizedData('body'));

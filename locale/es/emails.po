@@ -10,7 +10,7 @@ msgid "emails.submissionLimitExceptionRequest.name"
 msgstr "Solicitud de excepción al límite de envíos"
 
 msgid "emails.submissionLimitExceptionRequest.description"
-msgstr "Notifica a los administradores del contexto que un autor solicitó una excepción al límite de envíos."
+msgstr "Notifica a los editores asignados a la sección del envío que un autor solicitó una excepción al límite de envíos."
 
 msgid "emails.submissionLimitExceptionRequest.subject"
 msgstr "Solicitud de excepción al límite de envíos"
@@ -27,7 +27,7 @@ msgstr ""
 "<li><a href=\"{$grantUrl}\">Conceder una excepción para este envío</a></li>"
 "<li style=\"padding-top: 0.5rem\"><a href=\"{$rejectUrl}\">Rechazar la solicitud de excepción para este envío</a></li>"
 "</ul><br>\n"
-"Abra el enlace correspondiente con una sesión de administrador de este contexto y confirme la decisión en la página que se abre."
+"Inicie sesión con su cuenta editorial, abra el enlace correspondiente y confirme su decisión."
 
 msgid "emails.submissionLimitExceptionRequest.authorName"
 msgstr "Nombre del autor que solicita la excepción"

@@ -10,7 +10,7 @@ msgid "emails.submissionLimitExceptionRequest.name"
 msgstr "Submission limit exception request"
 
 msgid "emails.submissionLimitExceptionRequest.description"
-msgstr "Notifies context managers that an author requested an exception to the submission limit."
+msgstr "Notifies the editors assigned to the submission's section that an author requested an exception to the submission limit."
 
 msgid "emails.submissionLimitExceptionRequest.subject"
 msgstr "Submission limit exception request"
@@ -27,7 +27,7 @@ msgstr ""
 "<li><a href=\"{$grantUrl}\">Grant an exception for this submission</a></li>"
 "<li style=\"padding-top: 0.5rem\"><a href=\"{$rejectUrl}\">Reject the exception request for this submission</a></li>"
 "</ul><br>\n"
-"Open the corresponding link while logged in as a manager of this context, then confirm your decision on the page that opens."
+"Sign in with your editor account, open the corresponding link, and confirm your decision."
 
 msgid "emails.submissionLimitExceptionRequest.authorName"
 msgstr "Name of the author requesting the exception"

@@ -2,7 +2,7 @@
 
 This plugin lets OPS managers set waiting periods after sole-authored and co-authored submissions. Users are identified as authors of a submission by their ORCID or email. After a submission, they can only finish a submission when the time interval is reset again.
 
-During this period, authors can create drafts and see when they'll be able to finalize a new submission. They can also request an exception for a specific submission draft, which managers can approve or reject.
+During this period, authors can create drafts and see when they'll be able to finalize a new submission. They can also request an exception for a specific submission draft. The editors assigned to the draft's section receive the request and can approve or reject it.
 
 ## Compatibility
 
