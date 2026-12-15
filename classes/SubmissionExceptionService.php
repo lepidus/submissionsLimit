@@ -167,6 +167,7 @@ class SubmissionExceptionService
         );
         $emailData = [
             'authorName' => $escapeString($author->getFullName()),
+            'authorUsername' => $escapeString($author->getData('userName')),
             'justification' => nl2br($escapeString($justification)),
             'grantUrl' => $escapeString($grantUrl),
             'rejectUrl' => $escapeString($rejectUrl),

@@ -17,7 +17,7 @@ msgstr "Solicitação de exceção ao limite de submissões"
 
 msgid "emails.submissionLimitExceptionRequest.body"
 msgstr ""
-"<p>O(A) autor(a) {$authorName} solicitou uma exceção ao limite para a submissão"
+"<p>O(A) autor(a) {$authorName} ({$authorUsername}) solicitou uma exceção ao limite para a submissão"
 " <a href=\"{$submissionWizardUrl}\">{$submissionTitle}</a> (ID {$submissionId}).</p>"
 "<strong>Justificativa:</strong>"
 "<p>{$justification}</p>"
