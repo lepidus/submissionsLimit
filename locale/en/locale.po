@@ -74,13 +74,16 @@ msgid "plugins.generic.submissionsLimit.exception.justification"
 msgstr "Justification for the request"
 
 msgid "plugins.generic.submissionsLimit.exception.pending"
-msgstr "The exception request for this submission has been sent to the managers and is awaiting approval."
+msgstr "The exception request for this submission is awaiting approval."
+
+msgid "plugins.generic.submissionsLimit.exception.noSectionEditors"
+msgstr "The exception request could not be sent because no active editors are assigned to this submission's section."
 
 msgid "plugins.generic.submissionsLimit.exception.granted"
 msgstr "The exception has been granted. The author can now finish this submission."
 
 msgid "plugins.generic.submissionsLimit.exception.alreadyGranted"
-msgstr "A manager has already granted the user an exception for this submission."
+msgstr "An exception has already been granted for this submission."
 
 msgid "plugins.generic.submissionsLimit.exception.rejected"
 msgstr "The exception request has been rejected."

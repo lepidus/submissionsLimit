@@ -2,14 +2,20 @@
 
 namespace APP\plugins\generic\submissionsLimit\tests;
 
+use APP\core\Application;
+use APP\core\Request;
 use APP\core\Services;
 use APP\plugins\generic\submissionsLimit\SubmissionsLimitPlugin;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionException;
+use APP\plugins\generic\submissionsLimit\classes\SubmissionExceptionService;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitDAO;
+use APP\publication\Publication;
+use APP\submission\Submission;
 use Illuminate\Database\MySqlConnection;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\TestCase;
 use PKP\plugins\Hook;
+use PKP\security\Role;
 use PKP\services\PKPSchemaService;
 use PKP\user\User;
 
@@ -73,7 +79,20 @@ class SubmissionExceptionPersistenceTest extends TestCase
         $user->setUsername('exception-author');
         $tokenHash = hash('sha256', 'test-token');
         $expiresAt = time() + 3600;
-        $dao = new SubmissionLimitDAO();
+        $publication = new Publication();
+        $publication->setId(12);
+        $publication->setData('sectionId', 7);
+        $submission = new Submission();
+        $submission->setId(123);
+        $submission->setData('contextId', 1);
+        $submission->setData('currentPublicationId', $publication->getId());
+        $submission->setData('publications', [$publication]);
+        $submission->setData('submissionProgress', 'review');
+
+        $dao = $this->getMockBuilder(SubmissionLimitDAO::class)
+            ->onlyMethods(['withLockedUser'])
+            ->getMock();
+        $dao->method('withLockedUser')->willReturnCallback(fn ($userId, $callback) => $callback($user));
 
         // Exercise PKP's real user repository and DAO without connecting to a database.
         $originalDb = DB::getFacadeRoot();
@@ -82,6 +101,22 @@ class SubmissionExceptionPersistenceTest extends TestCase
         });
         DB::swap($connection);
         try {
+            $service = new SubmissionExceptionService($this->createMock(Request::class), $dao);
+            $noEditorQueries = $connection->pretend(function () use ($service, $user, $submission) {
+                $this->assertSame('noSectionEditors', $service->requestException($user, $submission, 'Test justification'));
+            });
+            $this->assertSame([], $this->getUserSettingsInsertBindings($noEditorQueries));
+            $this->assertCount(2, $noEditorQueries);
+            $editorQuery = $noEditorQueries[1];
+            $this->assertStringContainsString('`ug`.`role_id` in (?, ?)', $editorQuery['query']);
+            $this->assertStringContainsString('`ug`.`context_id` in (?)', $editorQuery['query']);
+            $this->assertStringContainsString('`subeditor_submission_group`', $editorQuery['query']);
+            $this->assertStringContainsString('`ssg`.`assoc_id` in (?)', $editorQuery['query']);
+            $this->assertSame(
+                [false, Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, 1, Application::ASSOC_TYPE_SECTION, 7],
+                $editorQuery['bindings']
+            );
+
             $requestQueries = $connection->pretend(function () use ($dao, $user, $tokenHash, $expiresAt) {
                 $dao->saveExceptionRequest($user, 123, $tokenHash, $expiresAt);
             });

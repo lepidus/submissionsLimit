@@ -16,7 +16,7 @@ class SubmissionExceptionRequest extends Mailable
     protected static ?string $description = 'emails.submissionLimitExceptionRequest.description';
     protected static ?string $emailTemplateKey = 'SUBMISSION_LIMIT_EXCEPTION_REQUEST';
     protected static array $fromRoleIds = [Role::ROLE_ID_AUTHOR];
-    protected static array $toRoleIds = [Role::ROLE_ID_MANAGER];
+    protected static array $toRoleIds = [Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR];
 
     public function __construct(Context $context, Submission $submission, array $variables)
     {

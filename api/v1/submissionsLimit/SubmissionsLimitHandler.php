@@ -69,7 +69,7 @@ class SubmissionsLimitHandler extends APIHandler
             return $response->withStatus(500)->withJsonError('plugins.generic.submissionsLimit.exception.sendFailed');
         }
 
-        $status = ['invalidSubmission' => 400, 'activeRequest' => 409][$result] ?? 200;
+        $status = ['invalidSubmission' => 400, 'activeRequest' => 409, 'noSectionEditors' => 409][$result] ?? 200;
         if ($status !== 200) {
             return $response->withStatus($status)->withJsonError('plugins.generic.submissionsLimit.exception.' . $result);
         }

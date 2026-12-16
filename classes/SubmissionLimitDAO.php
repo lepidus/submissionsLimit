@@ -8,6 +8,7 @@ use PKP\db\DAO;
 use PKP\security\Role;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\LazyCollection;
+use PKP\user\Collector;
 use PKP\user\User;
 
 class SubmissionLimitDAO extends DAO
@@ -103,11 +104,19 @@ class SubmissionLimitDAO extends DAO
             ->delete();
     }
 
-    public function getContextManagers(int $contextId): array
+    /** @return array<int, User> Editors keyed by user ID. */
+    public function getSectionEditors(Submission $submission): array
     {
+        $sectionId = $submission->getSectionId();
+        if (!$sectionId) {
+            return [];
+        }
+
         return Repo::user()->getCollector()
-            ->filterByContextIds([$contextId])
-            ->filterByRoleIds([Role::ROLE_ID_MANAGER])
+            ->filterByContextIds([$submission->getContextId()])
+            ->filterByRoleIds([Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR])
+            ->filterByStatus(Collector::STATUS_ACTIVE)
+            ->assignedToSectionIds([$sectionId])
             ->getMany()
             ->toArray();
     }

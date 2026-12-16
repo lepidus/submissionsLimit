@@ -7,10 +7,11 @@ use APP\core\Request;
 use APP\handler\Handler;
 use APP\plugins\generic\submissionsLimit\SubmissionsLimitPlugin;
 use APP\plugins\generic\submissionsLimit\classes\SubmissionExceptionService;
+use APP\plugins\generic\submissionsLimit\classes\SubmissionLimitDAO;
 use APP\template\TemplateManager;
 use PKP\security\Role;
 use PKP\security\authorization\ContextAccessPolicy;
-use PKP\security\authorization\SubmissionAccessPolicy;
+use PKP\security\authorization\internal\SubmissionRequiredPolicy;
 use PKP\validation\ValidatorFactory;
 use Throwable;
 
@@ -19,7 +20,7 @@ class ExceptionDecisionPageHandler extends Handler
     public function __construct(private SubmissionsLimitPlugin $plugin)
     {
         parent::__construct();
-        $this->addRoleAssignment(Role::ROLE_ID_MANAGER, 'decision');
+        $this->addRoleAssignment([Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR], 'decision');
     }
 
     public function authorize($request, &$args, $roleAssignments)
@@ -34,9 +35,21 @@ class ExceptionDecisionPageHandler extends Handler
         }
 
         $this->addPolicy(new ContextAccessPolicy($request, $roleAssignments));
-        $this->addPolicy(new SubmissionAccessPolicy($request, $args, $roleAssignments, null));
+        $this->addPolicy(new SubmissionRequiredPolicy($request, $args, null));
 
-        return parent::authorize($request, $args, $roleAssignments);
+        if (!parent::authorize($request, $args, $roleAssignments)) {
+            return false;
+        }
+
+        // Keep links sent to context managers before section-based routing usable.
+        $roles = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_USER_ROLES);
+        if (in_array(Role::ROLE_ID_MANAGER, $roles)) {
+            return true;
+        }
+
+        $submission = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
+        $editors = (new SubmissionLimitDAO())->getSectionEditors($submission);
+        return isset($editors[$user->getId()]);
     }
 
     public function decision(array $args, Request $request): void
