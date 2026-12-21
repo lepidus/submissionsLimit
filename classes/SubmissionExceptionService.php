@@ -141,10 +141,6 @@ class SubmissionExceptionService
             $label = htmlspecialchars(__('emails.submissionLimitExceptionDecision.rejectionJustification'), ENT_QUOTES, 'UTF-8');
             $justification = htmlspecialchars($rejectionJustification, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
             $emailData['rejectionJustification'] = "<p><strong>{$label}</strong><br>{$justification}</p>";
-
-            if (!str_contains($body, '{$rejectionJustification}')) {
-                $body .= '{$rejectionJustification}';
-            }
         }
 
         $email = new SubmissionExceptionDecision($context, $submission, $emailData);

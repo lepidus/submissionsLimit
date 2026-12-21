@@ -41,6 +41,8 @@ msgstr "Enlace para conceder la excepción para este envío"
 msgid "emails.submissionLimitExceptionRequest.rejectUrl"
 msgstr "Enlace para rechazar la solicitud de excepción para este envío"
 
+
+
 msgid "emails.submissionLimitExceptionDecision.name"
 msgstr "Decisión sobre la solicitud de excepción al límite de envíos"
 
