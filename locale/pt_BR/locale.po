@@ -95,6 +95,12 @@ msgstr "Conceder a exceção para a submissão \"{$submissionTitle}\"?"
 msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
 msgstr "Rejeitar o pedido de exceção para a submissão \"{$submissionTitle}\"?"
 
+msgid "plugins.generic.submissionsLimit.exception.rejectionJustification"
+msgstr "Justificativa da recusa (obrigatória)"
+
+msgid "plugins.generic.submissionsLimit.exception.rejectionJustificationRequired"
+msgstr "Informe uma justificativa para confirmar a recusa."
+
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "Você já possui uma solicitação de exceção pendente ou concedida. Finalize a submissão correspondente antes de solicitar outra exceção."
 

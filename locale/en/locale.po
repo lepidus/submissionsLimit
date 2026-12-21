@@ -94,6 +94,12 @@ msgstr "Grant an exception for the submission “{$submissionTitle}”?"
 msgid "plugins.generic.submissionsLimit.exception.confirm.reject"
 msgstr "Reject the exception request for the submission “{$submissionTitle}”?"
 
+msgid "plugins.generic.submissionsLimit.exception.rejectionJustification"
+msgstr "Justification for rejection (required)"
+
+msgid "plugins.generic.submissionsLimit.exception.rejectionJustificationRequired"
+msgstr "Enter a justification to confirm the rejection."
+
 msgid "plugins.generic.submissionsLimit.exception.activeRequest"
 msgstr "You already have a pending or granted exception request. Finish the corresponding submission before requesting another exception."
 

@@ -60,12 +60,12 @@ class SubmissionExceptionService
 
     public function grantException(int $userId, Submission $submission, string $token): string
     {
-        return $this->decideException($userId, $submission, $token, false);
+        return $this->decideException($userId, $submission, $token, null);
     }
 
-    public function rejectException(int $userId, Submission $submission, string $token): string
+    public function rejectException(int $userId, Submission $submission, string $token, string $rejectionJustification): string
     {
-        return $this->decideException($userId, $submission, $token, true);
+        return $this->decideException($userId, $submission, $token, $rejectionJustification);
     }
 
     public function getDecisionStatus(int $userId, Submission $submission, string $token): string
@@ -73,22 +73,27 @@ class SubmissionExceptionService
         return $this->validateDecision(Repo::user()->get($userId), $submission, $token);
     }
 
-    private function decideException(int $userId, Submission $submission, string $token, bool $reject): string
-    {
-        return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token, $reject) {
+    private function decideException(
+        int $userId,
+        Submission $submission,
+        string $token,
+        ?string $rejectionJustification
+    ): string {
+        return $this->dao->withLockedUser($userId, function ($author) use ($submission, $token, $rejectionJustification) {
             $status = $this->validateDecision($author, $submission, $token);
             if ($status !== 'pending') {
                 return $status;
             }
 
-            if ($reject) {
+            if ($rejectionJustification !== null) {
                 $this->dao->rejectException($author);
+                $result = 'rejected';
             } else {
                 $this->dao->grantException($author, $submission->getId());
+                $result = 'granted';
             }
 
-            $result = $reject ? 'rejected' : 'granted';
-            $this->sendExceptionDecisionEmail($author, $submission, $result);
+            $this->sendExceptionDecisionEmail($author, $submission, $result, $rejectionJustification);
             return $result;
         });
     }
@@ -111,8 +116,12 @@ class SubmissionExceptionService
             : 'invalidLink';
     }
 
-    private function sendExceptionDecisionEmail(User $author, Submission $submission, string $result): void
-    {
+    private function sendExceptionDecisionEmail(
+        User $author,
+        Submission $submission,
+        string $result,
+        ?string $rejectionJustification
+    ): void {
         $context = $this->request->getContext();
         $emailTemplate = Repo::emailTemplate()->getByKey(
             $context->getId(),
@@ -125,13 +134,20 @@ class SubmissionExceptionService
                 ENT_QUOTES,
                 'UTF-8'
             ),
+            'rejectionJustification' => '',
         ];
+        $body = $emailTemplate->getLocalizedData('body') ?? '';
+        if ($rejectionJustification !== null) {
+            $label = htmlspecialchars(__('emails.submissionLimitExceptionDecision.rejectionJustification'), ENT_QUOTES, 'UTF-8');
+            $justification = htmlspecialchars($rejectionJustification, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            $emailData['rejectionJustification'] = "<p><strong>{$label}</strong><br>{$justification}</p>";
+        }
 
         $email = new SubmissionExceptionDecision($context, $submission, $emailData);
         $email->from($context->getData('contactEmail'), $context->getData('contactName'));
         $email->to($author->getEmail(), $author->getFullName());
         $email->subject($emailTemplate->getLocalizedData('subject'));
-        $email->body($emailTemplate->getLocalizedData('body'));
+        $email->body($body);
 
         Mail::send($email);
     }
