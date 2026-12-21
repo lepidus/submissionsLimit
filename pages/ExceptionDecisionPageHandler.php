@@ -97,7 +97,7 @@ class ExceptionDecisionPageHandler extends Handler
         try {
             if ($isPost && !$invalidRejectionJustification) {
                 $result = $decision === 'reject'
-                    ? $service->rejectException($userId, $submission, $token)
+                    ? $service->rejectException($userId, $submission, $token, $params['rejectionJustification'])
                     : $service->grantException($userId, $submission, $token);
             } else {
                 $result = $service->getDecisionStatus($userId, $submission, $token);

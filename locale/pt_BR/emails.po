@@ -54,11 +54,15 @@ msgid "emails.submissionLimitExceptionDecision.body"
 msgstr ""
 "<p>Prezado(a) {$authorName},</p>"
 "<p>{$decisionMessage}</p>"
+"{$rejectionJustification}"
 "<p>Submissão: \"{$submissionTitle}\".</p>"
 "<p><a href=\"{$submissionWizardUrl}\">Acessar submissão</a></p>"
 
 msgid "emails.submissionLimitExceptionDecision.decisionMessage"
 msgstr "Resultado da solicitação de exceção e orientações para o autor"
+
+msgid "emails.submissionLimitExceptionDecision.rejectionJustification"
+msgstr "Justificativa da recusa"
 
 msgid "emails.submissionLimitExceptionDecision.granted"
 msgstr "Sua solicitação de exceção ao limite de submissões foi aceita. Você já pode finalizar esta submissão."

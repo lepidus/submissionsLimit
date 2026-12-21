@@ -54,11 +54,15 @@ msgid "emails.submissionLimitExceptionDecision.body"
 msgstr ""
 "<p>Estimado/a {$authorName}:</p>"
 "<p>{$decisionMessage}</p>"
+"{$rejectionJustification}"
 "<p>Envío: \"{$submissionTitle}\".</p>"
 "<p><a href=\"{$submissionWizardUrl}\">Acceder al envío</a></p>"
 
 msgid "emails.submissionLimitExceptionDecision.decisionMessage"
 msgstr "Resultado de la solicitud de excepción e instrucciones para el autor"
+
+msgid "emails.submissionLimitExceptionDecision.rejectionJustification"
+msgstr "Justificación del rechazo"
 
 msgid "emails.submissionLimitExceptionDecision.granted"
 msgstr "Su solicitud de excepción al límite de envíos ha sido aceptada. Ya puede finalizar este envío."

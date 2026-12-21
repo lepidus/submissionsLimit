@@ -29,6 +29,7 @@ class SubmissionExceptionDecision extends Mailable
         return [
             'authorName' => __('emails.submissionLimitExceptionRequest.authorName'),
             'decisionMessage' => __('emails.submissionLimitExceptionDecision.decisionMessage'),
+            'rejectionJustification' => __('emails.submissionLimitExceptionDecision.rejectionJustification'),
         ];
     }
 }
