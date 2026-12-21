@@ -89,9 +89,13 @@ class ExceptionDecisionPageHandler extends Handler
         $userId = (int) $params['userId'];
         $token = $params['token'];
         $decision = $params['decision'];
+        $invalidRejectionJustification = $isPost && $decision === 'reject'
+            && ValidatorFactory::make($params, [
+                'rejectionJustification' => ['required', 'string'],
+            ])->fails();
 
         try {
-            if ($isPost) {
+            if ($isPost && !$invalidRejectionJustification) {
                 $result = $decision === 'reject'
                     ? $service->rejectException($userId, $submission, $token)
                     : $service->grantException($userId, $submission, $token);
@@ -110,12 +114,13 @@ class ExceptionDecisionPageHandler extends Handler
                 __('plugins.generic.submissionsLimit.exception.confirm.' . $decision, [
                     'submissionTitle' => $submission->getCurrentPublication()?->getLocalizedFullTitle() ?? '',
                 ]),
-                200,
+                $invalidRejectionJustification ? 400 : 200,
                 [
                     'action' => $request->url(null, SubmissionsLimitPlugin::DECISION_PAGE, 'decision', [$submission->getId()]),
                     'decision' => $decision,
                     'userId' => $userId,
                     'token' => $token,
+                    'invalidRejectionJustification' => $invalidRejectionJustification,
                 ]
             );
             return;
